@@ -1,0 +1,73 @@
+<div id="shopify-{{section.id}}" class="shopify-section">
+  <div class="page-width">   
+     <h3>{{ section.settings.benefit }}</h3> 
+      <div class="benefit-block-cls">
+        {% for block in section.blocks %}
+          <div class="inner-image-text non-slip-pad-{% cycle "one", "two", "three", "four", "five", "six", "seven", "eight", "nine" %}">
+             <div class="block-image">
+               {% if block.settings.block_img != blank %}<img src= "{{block.settings.block_img | img_url: '500x500'}}"> {%endif%}   
+             </div> 
+             <div class="block-txt">
+              <div class="numbering-footprint"> 
+               {% unless block.settings.title-footprint == blank %} 
+                   <img src="{{ block.settings.title-footprint | img_url: '' }}">
+                {% endunless %}
+                </div>
+            <h1>{{block.settings.block_text}}</h1><br>
+            <p>{{block.settings.block_html}}</p>
+          </div>
+      </div> 
+        {% endfor%}
+      </div>
+  </div>
+</div>
+{% schema %}
+  {
+    "name": "Product Benefit Section ",
+    "class": "benefit-cls",
+   "settings": [
+      {
+     "type" : "text",
+      "id"  :  "benefit",
+       "label":  "Benefit Title"         
+      }      
+    ],   
+     "blocks": [
+            {
+              "type": "image-with-text",
+              "name": "IMage Text Section",
+              "settings": [
+                  {   
+                  "type": "image_picker",
+                  "id"  :  "block_img",
+                  "label": "Image"
+                },
+                {
+                "type" : "image_picker",
+                  "id"  : "title-footprint",
+                  "label": "Number Foot Print"
+                },
+                {
+                "type"  :  "text",
+                "id"    :  "block_text",
+               "label"  :  "Block Title"
+              },
+              {
+              "type"    :  "html",
+              "id"      :  "block_html",
+              "label"   :  "Block Description"
+               }
+              ]
+            }                       
+          ]
+
+
+    
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

@@ -1,0 +1,193 @@
+<div>
+  <ul class="tabs">
+    <li><a href="#tab-1">Info</a></li>
+    <li><a href="#tab-2">Shipping</a></li>
+    <li><a href="#tab-3">Returns</a></li>
+  </ul>
+  <div id="tab-1">
+ <div id="accordion" class="accordion-container">
+  <h4 class="accordion-title js-accordion-title">Accordion Title1</h4>
+  <div class="accordion-content">
+    <p>Accordion Content1</p>
+  </div>
+  <h4 class="accordion-title js-accordion-title">Accordion Title2</h4>
+  <div class="accordion-content">
+    <p>Accordion Content2</p>
+  </div>
+  <h4 class="accordion-title js-accordion-title">Accordion Title3</h4>
+  <div class="accordion-content">
+    <p>Accordion Content3</p>
+  </div>
+</div>
+  </div>
+  <div id="tab-2">
+ghjnhgjhnhjnuyju
+  </div>
+  <div id="tab-3">
+uyjryujejyj
+  </div>
+</div>
+    <style>  
+  .accordion-container .accordion-title {
+  position: relative;
+  margin: 0;
+  padding: 0.625em 0.625em 0.625em 2em;
+  background-color: #000;
+  font-size: 1.25em;
+  font-weight: normal;
+  color: #fff;
+  cursor: pointer;
+}
+.accordion-container .accordion-title:hover,
+.accordion-container .accordion-title:active,
+.accordion-title.open { 
+  background-color: #00aaa7;
+}
+.accordion-container .accordion-title::after {
+  content: "";
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  width: 0;
+  height: 0;
+  border: 8px solid transparent;
+  border-top-color: #fff;
+}
+.accordion-container .accordion-title.open::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  border: 8px solid transparent;
+  border-bottom-color: #fff;
+}
+
+/*CSS for CodePen*/
+
+.accordion-content {
+  padding-left: 2.3125em;
+  border: 1px solid #0079c1;
+}
+.accordion-container {
+  width: 300px;
+  margin: 0 auto;
+}
+ul.tabs {
+  border-bottom: 1px solid #DDDDDD;
+  display: block;
+  margin: 0 0 20px;
+  padding: 0;
+}
+ul.tabs li {
+  display: block;
+  float: left;
+  height: 30px;
+  margin-bottom: 0;
+  padding: 0;
+  width: auto;
+}
+ul.tabs li a {
+  -moz-border-bottom-colors: none;
+  -moz-border-image: none;
+  -moz-border-left-colors: none;
+  -moz-border-right-colors: none;
+  -moz-border-top-colors: none;
+  background: none repeat scroll 0 0 #F5F5F5;
+  border-color: #DDDDDD !important;
+  border-style: solid;
+  border-width: 1px 1px 0 1px;
+  display: block;
+  font-size: 13px;
+  height: 29px;
+  line-height: 30px;
+  margin: 0;
+  padding: 0 20px;
+  text-decoration: none;
+  width: auto;
+  color: #303030;
+  border-bottom:none !important;
+}
+ul.tabs li a.active {
+  background: none repeat scroll 0 0 #FFFFFF;
+  border-left-width: 1px;
+  border-top-left-radius: 2px;
+  border-top-right-radius: 2px;
+  color: #111111;
+  height: 30px;
+  margin: 0 0 0 -1px;
+  padding-top: 4px;
+  position: relative;
+  top: -4px;
+}
+ul.tabs li:first-child a.active {
+  margin-left: 0;
+}
+ul.tabs li:first-child a {
+  border-top-left-radius: 2px;
+  border-width: 1px 1px 0;
+}
+ul.tabs li:last-child a {
+  border-top-right-radius: 2px;
+}
+ul.tabs:before, ul.tabs:after {
+  content: " ";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  width: 0;
+}
+ul.tabs:after {
+  clear: both;
+}
+</style>
+<script>
+  $(document).ready(function() {
+    $('ul.tabs').each(function(){
+      var active, content, links = $(this).find('a');
+      active = links.first().addClass('active');
+      content = $(active.attr('href'));
+      links.not(':first').each(function () {
+        $($(this).attr('href')).hide();
+      });
+      $(this).find('a').click(function(e){
+        active.removeClass('active');
+        content.hide();
+        active = $(this);
+        content = $($(this).attr('href'));
+        active.addClass('active');
+        content.show();
+        return false;
+      });
+    });
+	
+	$(function () {
+  // 最初のコンテンツ以外は非表示
+  $(".accordion-content:not(:first-of-type)").css("display", "none");
+  // 矢印の向きを変えておく
+  $(".accordion-title:first-of-type").addClass("open");
+ 
+  $(".js-accordion-title").click(function () {
+    $(".open").not(this).removeClass("open").next().slideUp(300);
+    $(this).toggleClass("open").next().slideToggle(300);
+  });
+});
+}); 
+  </script>
+  
+{% schema %}
+  {
+    "name": "Section name",
+    "settings": [],
+
+
+
+"presets": [
+      {
+        "category": "Slider",
+        "name": "accordian"
+        
+        
+      }
+    ]
+  }
+{% endschema %}

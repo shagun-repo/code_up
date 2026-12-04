@@ -1,0 +1,58 @@
+{% assign linklist = linklists[block.settings.menu_linklist] %}
+
+{% unless linklist.empty?  %}
+  <section class="footer__module" {{ block.shopify_attributes }}>
+    <h3 class="footer__title">{{ linklist.title }}</h3>
+
+    <ul class="footer__linklist list--unstyled">
+      {% for link in linklist.links %}
+        <li>
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endunless %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+  $(window).scroll(function(){
+    if ($(this).scrollTop() > 50) {
+       $("#shopify-section-header").addClass('stickyHeader');
+    } else {
+       $("#shopify-section-header").removeClass('stickyHeader');
+    }
+});
+$( document ).ready(function() {
+  	if($( window ).width() < 769)
+    {  
+	$( ".footer__title" ).click(function() {     
+      if(!$(this).hasClass('product-avalability_title')) {
+	 $(this).next( ".footer__linklist " ).toggle( "slow", function() {		
+	  });     
+      $(this).next().next( ".textwidget" ).toggle( "slow", function() {});      
+       $(this).next().next( ".footer-widget-block" ).toggle( "slow", function() {});     
+      } else {
+       	$(".prodtxt" ).toggle( "slow", function() {}); 
+      }        
+	});
+  
+  $( ".widget-title" ).click(function() {
+	 $(this).next( ".textwidget" ).toggle( "slow", function() {
+		
+	  });
+	});
+  }
+});
+    </script>

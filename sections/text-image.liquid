@@ -1,0 +1,93 @@
+<div id="shopify-{{section.id}}" class="shopify-section rent_section_main">
+  <div class="page-width">
+    <div class="main-title">
+      <h1>{{section.settings.title}}</h1>
+    </div>
+    
+    <div class="block-section">
+      {% for block in section.blocks %}
+	   <div class="both_text_image">
+      <div class="block-title">
+        {{block.settings.block_title}}<br>
+      </div>
+
+      <div class="block-image">
+        {% if block.settings.block_img != blank %}
+        <img src="{{block.settings.block_img | img_url: 'Original'}}">
+      </div>
+      {% endif %}
+	  </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% schema %}
+  {
+    "name": "text-image",
+    "settings": [
+
+{
+"type"  :  "text",
+"id"    :  "title",
+"label" :  "Title"
+},
+{
+  "type": "radio",
+  "id": "id",
+  "label": "Text",
+  "options": [
+    { "value": "one", "label": "Radio One" },
+    { "value": "two", "label": "Radio Two" }
+  ],
+  "default": "one",
+  "info": "Text"
+}
+
+],
+
+"blocks": [
+            {
+              "type": "text-image",
+              "name": "Image Text",
+              "settings": [
+
+                  {
+                  "type" : "text",
+            	  "id"   : "block_title",
+                  "label":  "Image Text"
+                  },
+
+                  {
+                  
+                  "type": "image_picker",
+                  "id"  :  "block_img",
+                  "label": "Image"
+                }
+         
+              ]
+            }
+
+
+   ],
+
+
+"presets": [
+      {
+        "category": "Image with Text",
+        "name": "Text"
+        
+        
+      }
+    ]
+
+
+
+
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

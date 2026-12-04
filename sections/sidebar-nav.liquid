@@ -1,0 +1,84 @@
+<ul>
+  {% for link in linklists['new-sidebar'].links %}
+    {%- assign child_list_handle = link.title | handleize -%}
+
+    {% comment %}
+      Check if third-level nav exists on each parent link.
+    {% endcomment %}
+    {%- assign three_level_nav = false -%}
+    {% if link.links != blank %}
+      {% if link.levels == 2 %}
+        {%- assign three_level_nav = true -%}
+      {% endif %}
+    {% endif %}
+
+    {% if link.links != blank %}
+      <li class="side-menu-li">
+          <a href="{{ link.url }}"><span class="">{{ link.title | escape }}</span></a><span class="icons">{% include 'icon-chevron-down' %}</span>
+          {% if three_level_nav %}
+              <ul class="sub-menu-ul" style="display:none;">
+                {% if link.links != blank %}
+                  {% for childlink in link.links %}
+                    <li class="sub-menu-li">
+                      <a href="{{ childlink.url }}"
+                        class=""
+                      >
+                        <span class="">{{ childlink.title | escape }}</span>
+                      </a>
+                      <span class="icons">{% include 'icon-chevron-down' %}</span>
+					  
+                      {% if childlink.links != blank %}
+                        <ul class="grand-menu-ul" style="display:none;">
+                        {% for grandchildlink in childlink.links %}
+                          <li class="grand-menu-li">
+                            <a href="{{ grandchildlink.url }}"
+                            class=""
+                            
+                          >
+                              <span class="">{{ grandchildlink.title | escape }}</span>
+                            </a>
+                          </li>
+                        {% endfor %}
+                        </ul>
+                      {% endif %}
+
+                    </li>
+                  {% endfor %}
+                {% endif %}
+              </ul>
+
+          {% else %}
+            <ul class="sub-menu-ul" style="display:none;">
+              {% for childlink in link.links %}
+                <li>
+                  <a href="{{ childlink.url }}"
+                  class=""
+                >
+                    <span class="">{{ childlink.title | escape }}</span>
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+      </li>
+    {% else %}
+      <li {% if link.active %} class=""{% endif %}>
+        <a href="{{ link.url }}"
+          class=""
+        >
+          <span class="">{{ link.title | escape }}</span>
+        </a>
+      </li>
+    {% endif %}
+  {% endfor %}
+</ul>
+
+
+<script>
+$('.icons').click(function(){
+	//$(this).parent().siblings().find('.accordion-title').removeClass('active');
+	//$(this).parent().siblings().find('.accordion-title').next('.accordion-content').hide();
+	$(this).prev('a').toggleClass('active');
+	$(this).next('ul').toggle();
+});
+</script>

@@ -1,0 +1,116 @@
+<!------Brian ---->
+ <script>
+jQuery(function() { 
+  var test= jQuery('.form-group')[3]; 
+jQuery(test).addClass('expand');
+
+jQuery(".form-group input").keyup(function() {
+ jQuery(this).next('label').hide();
+});
+jQuery( ".form-group select" ).change(function() {
+  jQuery(this).parent().prev('label').hide(); 
+});
+});
+</script> 
+
+
+
+<!----With javascript add blank targat---->
+<script>
+$('.elementor-post__read-more').each(function( index, element ) {
+  $(element).attr("target","_blank");
+});
+
+$('.elementor-post__thumbnail__link').each(function( index, element ) {
+  $(element).attr("target","_blank");
+});
+
+$('.entry-title a').each(function( index, element ) {
+  $(element).attr("target","_blank");
+});
+  </script>
+
+
+
+  <!---Bx-slider-- ---About-us-testimonial-slider    --->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/bxslider/4.2.12/jquery.bxslider.css">
+   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script> 
+  <script src="https://cdn.jsdelivr.net/bxslider/4.2.12/jquery.bxslider.min.js"></script>
+   <script>
+    $(document).ready(function(){
+     $('.quotes-slider-1').bxSlider(
+        {
+          auto: true,
+          autoControls: false,
+          speed: 500,
+          slideSelector: 'div.item',
+          minSlides: 2,
+          maxSlides: 3,
+          moveSlides: 2,
+          slideWidth: 550,
+          infinite:true
+         })
+    });
+  </script>
+
+   
+<!--- Owl Slider----> 
+   <script type="text/javascript">
+  (function ($) {
+    'use strict';
+    $('.owl-carousel').owlCarousel({
+        loop:true,
+        margin:10,
+        nav:false,
+        dots:true,
+        responsive:{
+            0:{
+                items:1
+            },
+            600:{
+                items:3
+            },
+            1000:{
+                items:5
+            }
+        }
+    })
+
+  })(jQuery); 
+  </script>
+
+
+  <script>
+    jQuery(document).ready(function() {
+      $(window).scroll(function() {
+        var sticky = $('.site-header'),
+            scroll = $(window).scrollTop();
+        if (scroll > 50) sticky.addClass('fixed_clss');
+        else sticky.removeClass('fixed_clss');
+      });
+    });
+  </script>
+
+
+
+https://community.shopify.com/c/shopify-design/getting-user-s-country-code/td-p/1182769
+ <script type="text/javascript">     
+        var custmcountry;
+      $.get("http://ipinfo.io", function (response) {  
+   custmcountry = response.country;
+      if(custmcountry == 'IN')
+      {
+            $("#address").html('{{ section.settings.IN }}');
+      }
+       else if(custmcountry == 'US')
+      {
+            $("#address").html('{{ section.settings.uk }}');
+      }
+   
+}, "jsonp");
+   
+</script>  
+
+
+
+  

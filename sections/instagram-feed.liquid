@@ -1,0 +1,77 @@
+<div class="custom-insta-section">
+  
+  <div class="insta-title-link">
+<a href="{{section.settings.title-link}}">{{section.settings.follow-us}}</a>
+  </div>
+  <div class="insta-img-block-link">
+{% for block in section.blocks %}
+<a href="{{block.settings.img-link}}">
+  {% if block.settings.insta_img != blank %}
+  <img src="{{block.settings.insta_img | img_url: ''}}"></a>
+    {% endif %}
+{% endfor %}
+  </div>
+  
+</div>
+{% schema %}
+  {
+    "name": "instagram-block",
+    "class": "custom-instagram",
+    "settings": [
+   
+{
+"type" : "textarea",
+"id"   :  "follow-us",
+"label":  "Heading"
+},
+{
+"type" : "url",
+"id"   :  "title-link",
+"label": "Heading Link"
+}
+
+],
+
+"blocks": [
+            {
+              "type": "insta-image",
+              "name": "Insta Image",
+              "settings": [
+                  {
+                  "type" : "url",
+                  "id"  : "img-link",
+                  "label": "Image Link" 
+                   
+                  },
+                  {
+                  
+                  "type": "image_picker",
+                  "id"  :  "insta_img",
+                  "label": "Image"
+                }
+         
+              ]
+            }
+   ],
+
+"presets": [
+      {
+        "category": "Home Page",
+        "name": "Instagram"
+        
+        
+      }
+    ]
+
+
+
+
+
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

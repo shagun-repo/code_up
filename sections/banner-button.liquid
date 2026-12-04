@@ -1,0 +1,71 @@
+<div id="service_banner_section"> 
+  <div class="main_banner_images_services">
+    {% if section.settings.image != blank %}
+
+    <div class = "image-section-bnner">
+      <img src="{{section.settings.image | img_url: 'original'}}" alt=""></div>	    
+    {% endif %}
+    <div class="all-text-banner_over">
+      <div class="contnt-mainall">
+        {% if section.settings.sub-text != blank %}
+        <div class="section-header text-center">
+          <p> {{ section.settings.sub-text }} </p>
+        </div>
+        {% endif %}
+
+        {% if section.settings.text-box != blank %}
+        <div class="section-header title-text-center">
+          <h2> {{ section.settings.text-box }} </h2>
+        </div>
+        {% endif %}
+
+        {% if section.settings.button_label != blank %}
+        <a href="{{ section.settings.button_link }}"
+           class="btn hero__btn"
+           >
+          {{ section.settings.button_label }}
+        </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>  
+<hr>
+{% schema %}
+{
+"name": "customer-care-banner",
+"class": "bnnerr",
+"settings": [
+{
+"id": "text-box",
+"type": "text",
+"label": "Heading"
+
+},{
+"id": "sub-text",
+"type": "richtext",
+"label": "Sub Text"
+
+}, {
+"type": "text",
+"id": "button_label",
+"label": "Button Label"
+}, {
+"type": "url",
+"id": "button_link",
+"label": "Button Link"
+},{
+"id": "image",
+"type": "image_picker",
+"label": "Image"
+}
+]
+
+}
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

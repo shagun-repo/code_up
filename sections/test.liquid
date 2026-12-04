@@ -1,0 +1,286 @@
+ <div id="shopify-{{section.id}}" class="shopify-section">
+<div class="page-width">
+  <div class="text">
+    <h2>{{section.settings.txt}} </h2><br>
+   {{section.settings.txtarea}}
+    
+    {{section.settings.page}}
+    
+    
+   {%if section.settings.check %}
+    
+     <div class="text-center">
+      <a href="{{ collection.url }}" class="btn" aria-label="{{ 'collections.general.view_all_label' | t: collection_name: collection.title }}">
+        {{ 'collections.general.view_all' | t }}
+      </a>
+    </div>
+    
+    
+    {%endif%}
+    {% assign article = articles[settings.featured_article] %}
+{% if article %}
+  <a href="{{ article.url }}">{{ article.title }}</a>
+{% endif %}
+    <div class="rte"> {{product.description}} </div>
+  <div class="image">
+  {% if section.settings.img != blank %}
+  <img src="{{section.settings.img | img_url: '500x400'}}">
+  {% endif %}
+  </div>
+    
+    {{section.settings.text_clr}}
+  
+{%- assign collection = collections[section.settings.feature_collection] -%}
+  
+  
+  
+  {% for block in section.blocks %}
+  <div class="block-txt">
+    <h1>{{block.settings.block_text}}</h1><br>
+    <p>{{block.settings.block_html}}</p>
+ </div>
+    
+  <div class="block-image">
+  {% if block.settings.block_img != blank %}
+ <img src= "{{block.settings.block_img | img_url: '500x500'}}">
+  {%endif%}
+   
+  </div>
+    
+    <div class="image-text">
+      
+      <h1 style="text-align:center">{{block.settings.text}}</h1>
+      {% if block.settings.image != blank %}
+      <img src="{{block.settings.image | img_url: ''}}">     
+      {% endif %}  
+     
+    </div>
+  
+  {% if block.settings.imageTwo != blank %}
+  <img src="{{block.settings.imageTwo   | img_url: ''}}">
+{%endif%}   
+      
+   
+  {{block.settings.rich}}
+   <h3><b>{{block.settings.video-title}}</b></h3>
+  {{block.settings.video}}
+  <video id="mVideo" width="100%" autoplay="autoplay" >
+  <source src="{{ block.settings.video}}" type="video/mp4">
+</video> 
+    
+  	<video width="320" height="240" controls>
+  <source src="{{ block.settings.video}}" type="video/mp4">
+  <source src="movie.ogg" type="video/ogg">
+  </video>  
+    
+    
+  {% endfor%}
+</div>
+  
+<!--  {% for link in linklists.custom-menu.links %}
+  <a href="{{ link.url }}">{{ link.title }}</a>
+{% endfor %}  -->
+  
+  
+  {% for link in linklists[section.settings.custom-menu].links %}
+  <a href="{{ link.url }}">{{ link.title }}</a>
+  {% endfor %}
+  
+  
+  <iframe width="420" height="345" src="https://www.youtube.com/embed/tgbNymZ7vqY">
+</iframe>
+  
+ <div class="custom">
+     <video id="mVideo" width="100%" autoplay="autoplay" >
+  <source src="https://static1.squarespace.com/static/5fbf5167a13a450babeae5c1/t/601884af98e24304f58cd25a/1612219649600/2109209051.mp4" type="video/mp4">
+</video>
+       
+  </div> 
+  
+  
+  <!-----Static video------->
+<div class="my_custom_section">
+  <video src="https://static1.squarespace.com/static/5fbf5167a13a450babeae5c1/t/601884af98e24304f58cd25a/1612219649600/2109209051.mp4" muted autoplay loop playsinline></video>
+</div>
+  
+  
+  
+</div>
+   
+</div> 
+
+
+   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script>
+$(document).ready(function(){
+  $("p").click(function(){
+    $(this).hide();
+  });
+  
+   $("h1").dblclick(function(){
+    $("p").show();
+  });
+  
+  
+});
+</script>
+
+       var deskCart = response.item_count;
+            $("#cart-link__bubble1-desktop").html('').html(deskCart);
+          console.log(response.item_count);
+
+            var MobCart = response.item_count;
+            $("#mobCart").html('').html(MobCart);
+          console.log(response.item_count);
+{% schema %}
+  {
+    "name": "test",
+    "settings": [
+
+          {
+          "type"  :  "text",
+          "id"    :  "txt",
+          "label" :  "Text"
+            },
+          {
+          "type"  :  "image_picker",
+          "id"    :  "img",
+          "label" :  "ImageOne"
+           },
+          {
+          "type"  :  "textarea",
+          "id"    :  "txtarea",
+          "label" :  "Text"
+          },
+   
+         {
+           "type"  : "textarea",
+           "id"    :  "textarea1",
+           "label" :  "Textarea"
+  
+   
+        },
+          {
+   "type":      "page",
+   "id":        "page",
+   "label":     "Text",
+   "info":      "Text"
+},
+{
+   "type":      "color",
+   "id":        "text_clr",
+   "label":     "Color",
+  
+   "info":      "Text"
+},
+{
+"type" : "link_list",
+"id"   :  "custom-menu",
+"label":  "Link List"
+},
+
+{
+
+"type"  :  "checkbox",
+"id"    :  "check",
+"label" :  "CHECKBOX"
+}
+    ],
+
+
+ "blocks": [
+            {
+              "type": "first-section",
+              "name": "First Section",
+              "settings": [
+                  {
+                  
+                  "type": "image_picker",
+                  "id"  :  "block_img",
+                  "label": "Image"
+                },
+                {
+                "type"  :  "text",
+                "id"    :  "block_text",
+               "label"  :  "Block Text"
+              },
+              {
+              "type"    :  "html",
+              "id"      :  "block_html",
+              "label"   :  "Block Html"
+               }
+              ]
+            },
+   
+           {
+              "type": "block-image",
+              "name": "Image Block",
+              "settings": [
+                  {
+                  
+                  "type": "image_picker",
+                  "id"  :  "image",
+                  "label": "Block Image"
+                },
+                {
+                "type"  :  "text",
+                "id"    :  "text",
+               "label"  :  "Block Text"
+              }
+            
+              ]
+            },
+   
+            {
+              "type": "second-section",
+              "name": "Second Section",
+              "settings": [
+                  {
+                  "id": "imageTwo",
+                  "type": "image_picker",
+                  "label": "Image"
+                },
+               {
+
+              "type"  :  "richtext",
+              "id"    :  "rich",
+              "label" :  "Rich Text"
+             },
+
+            
+         {
+        "type"  :  "text",
+         "id"   :  "video-title",
+        "label" :  "Title"
+         },
+        {
+         "type"  :  "url",
+         "id"    :  "video",
+         "label" :  "Video"
+         }
+
+              ]
+            }
+           
+            
+          ],
+
+"presets": [
+      {
+        "category": "test-section",
+        "name": "test"
+        
+        
+      }
+    ]
+
+
+
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

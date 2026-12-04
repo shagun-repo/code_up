@@ -1,0 +1,1184 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "current": {
+    "social_twitter_link": "https://twitter.com/shopify",
+    "app_wk_enabled": true,
+    "app_wk_login_required": false,
+    "app_wk_icon": "heart",
+    "app_wk_col_bg_shape": "square",
+    "app_wk_share_position": "top",
+    "app_wk_products_per_row": "4",
+    "limit": "Enabled for all products",
+    "limit_quantity": "4",
+    "limit_skip_cart_page": false,
+    "checkout_header_image": "shopify://shop_images/download.jpg",
+    "mlvedaACS_roundDecimal": false,
+    "mlvedaACS_positionLeft": "10px",
+    "mlvedaACS_defaultCurrency": "INR",
+    "mlvedaACS_textColor": "inherit",
+    "mlvedaACS_autoSwitch": false,
+    "mlvedaACS_flagStyle": "circle",
+    "mlvedaACS_isMessageDisplay": true,
+    "mlvedaACS_positionBottom": "10px",
+    "mlvedaACS_messageBackgroundColor": "inherit",
+    "mlvedaACS_messageContent": "<<shop.name>> process all orders in <<shop.currency>>. While the content of your cart is currently displayed in <<shop.selected_currency>>, you will checkout using <<shop.currency>> at the most current exchange rate.",
+    "mlvedaACS_roundDecimalValue": 1,
+    "mlvedaACS_backgroundColor": "#ffffff",
+    "mlvedaACS_position": "inline",
+    "mlvedaACS_messageColor": "inherit",
+    "mlvedaACS_textHoverColor": "inherit",
+    "mlvedaACS_enable": false,
+    "mlvedaACS_positionTop": "10px",
+    "mlvedaACS_supportedCurrencies": "INR AFN ALL AMD AOA ARS AUD AWG AZN DZD USD GBP EUR CAD JPY",
+    "mlvedaACS_isCustomized": true,
+    "mlvedaACS_hideDecimal": false,
+    "mlvedaACS_hoverBackgroundColor": "inherit",
+    "mlvedaACS_positionRight": "10px",
+    "mlvedaACS_currencyFormat": "money_with_currency_format",
+    "mlvedaACS_borderLineColor": "inherit",
+    "mlvedaACS_displayFlag": false,
+    "mlvedaACS_borderLook": true,
+    "sections": {
+      "footer": {
+        "type": "footer",
+        "blocks": {
+          "footer-0": {
+            "type": "link_list",
+            "settings": {
+              "title": "Categories",
+              "menu": "footer"
+            }
+          },
+          "footer-1": {
+            "type": "newsletter",
+            "settings": {
+              "title": "Newsletter",
+              "logo": "shopify://shop_images/designers-desk-with-coffee-wireframes.jpg"
+            }
+          }
+        },
+        "block_order": [
+          "footer-0",
+          "footer-1"
+        ],
+        "settings": {
+          "show_payment_icons": true,
+          "color_footer_bg": "#f6f6f6",
+          "color_footer_text": "#333232",
+          "show_locale_selector": true,
+          "show_currency_selector": true
+        }
+      },
+      "quotes": {
+        "type": "quotes",
+        "blocks": {
+          "quotes-0": {
+            "type": "quote",
+            "settings": {
+              "quote": "<p>Add customer reviews and testimonials to showcase your store’s happy customers.</p>",
+              "author": "Author's name"
+            }
+          },
+          "quotes-1": {
+            "type": "quote",
+            "settings": {
+              "quote": "<p>Add customer reviews and testimonials to showcase your store’s happy customers.</p>",
+              "author": "Author's name"
+            }
+          },
+          "quotes-2": {
+            "type": "quote",
+            "settings": {
+              "quote": "<p>Add customer reviews and testimonials to showcase your store’s happy customers.</p>",
+              "author": "Author's name"
+            }
+          },
+          "f6fb2735-b8ab-43ec-a71e-8a48a1cbe946": {
+            "type": "quote",
+            "settings": {
+              "quote": "<p>Add customer reviews and testimonials to showcase your store’s happy customers.</p>",
+              "author": "Author's name"
+            }
+          },
+          "c08bb350-d5f8-426b-aa12-2fb02bae5efd": {
+            "type": "quote",
+            "settings": {
+              "quote": "<p>Add customer reviews and testimonials to showcase your store’s happy customers.</p>",
+              "author": "Author's name"
+            }
+          },
+          "1f8f8b5b-8fc8-48f7-8816-0982de589cfb": {
+            "type": "quote",
+            "settings": {
+              "quote": "<p>Add customer reviews and testimonials to showcase your store’s happy customers.</p>",
+              "author": "Author's name"
+            }
+          }
+        },
+        "block_order": [
+          "quotes-0",
+          "quotes-1",
+          "quotes-2",
+          "f6fb2735-b8ab-43ec-a71e-8a48a1cbe946",
+          "c08bb350-d5f8-426b-aa12-2fb02bae5efd",
+          "1f8f8b5b-8fc8-48f7-8816-0982de589cfb"
+        ],
+        "settings": {
+          "title": ""
+        }
+      },
+      "1617992920ae8f27fc": {
+        "type": "featured-section",
+        "settings": {
+          "collection": "golf-clothing-accessories"
+        }
+      },
+      "product-template": {
+        "type": "product-template",
+        "settings": {
+          "show_quantity_selector": true,
+          "show_vendor": false,
+          "enable_payment_button": true,
+          "show_share_buttons": true,
+          "media_size": "medium",
+          "enable_image_zoom": true,
+          "enable_video_looping": false
+        }
+      },
+      "one-open-at-time": {
+        "type": "one-open-at-time",
+        "settings": {
+          "question-1": "What is Lorem Ipsum?",
+          "answer-1": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.",
+          "question-2": "Why do we use it?",
+          "answer-2": "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English.",
+          "question-3": "Where does it come from?",
+          "answer-3": "Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source.",
+          "question-4": "Where can I get some?",
+          "answer-4": "There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text."
+        }
+      },
+      "collection-test": {
+        "type": "collection-test",
+        "settings": {
+          "title": "Featured collection",
+          "collection": "best-selling-collection",
+          "grid": 2,
+          "rows": 1,
+          "show_vendor": false,
+          "show_view_all": false,
+          "image": "shopify://shop_images/pink-rose-surrounded-by-dark-green.jpg"
+        }
+      },
+      "about-us-testi": {
+        "type": "about-us-testi",
+        "blocks": {
+          "053f6e05-c736-46b6-a29e-a11b087cd235": {
+            "type": "quote",
+            "settings": {
+              "quote": "<p>Add customer reviews and testimonials to showcase your store’s happy customers.</p>",
+              "author": "Author's name"
+            }
+          },
+          "820bf839-6ba3-4a5e-982d-7cc44bc432d9": {
+            "type": "quote",
+            "settings": {
+              "quote": "<p>Add customer reviews and testimonials to showcase your store’s happy customers.</p>",
+              "author": "Author's name"
+            }
+          },
+          "d2d7a426-8fb8-487f-9169-e91f92fbb7a2": {
+            "type": "quote",
+            "settings": {
+              "quote": "<p>Add customer reviews and testimonials to showcase your store’s happy customers.</p>",
+              "author": "Author's name"
+            }
+          },
+          "64efaeb2-b025-499b-b384-919c797b7bf9": {
+            "type": "quote",
+            "settings": {
+              "quote": "<p>Add customer reviews and testimonials to showcase your store’s happy customers.</p>",
+              "author": "Author's name"
+            }
+          },
+          "40c3f0e4-6f0e-4f71-9d0d-2a15acc99d5a": {
+            "type": "quote",
+            "settings": {
+              "quote": "<p>Add customer reviews and testimonials to showcase your store’s happy customers.</p>",
+              "author": "Author's name"
+            }
+          },
+          "52f78e23-6d34-4f4b-9727-43a70f7fa56a": {
+            "type": "quote",
+            "settings": {
+              "quote": "<p>Add customer reviews and testimonials to showcase your store’s happy customers.</p>",
+              "author": "Author's name"
+            }
+          }
+        },
+        "block_order": [
+          "053f6e05-c736-46b6-a29e-a11b087cd235",
+          "820bf839-6ba3-4a5e-982d-7cc44bc432d9",
+          "d2d7a426-8fb8-487f-9169-e91f92fbb7a2",
+          "64efaeb2-b025-499b-b384-919c797b7bf9",
+          "52f78e23-6d34-4f4b-9727-43a70f7fa56a",
+          "40c3f0e4-6f0e-4f71-9d0d-2a15acc99d5a"
+        ],
+        "settings": {
+          "title": "Testimonials"
+        }
+      },
+      "160810542811125421": {
+        "type": "collection-list",
+        "blocks": {
+          "160810542811125421-0": {
+            "type": "featured_collection",
+            "settings": {
+              "collection": "accessories-workshop-and-grips"
+            }
+          },
+          "160810542811125421-1": {
+            "type": "featured_collection",
+            "settings": {
+              "collection": "bags"
+            }
+          },
+          "160810542811125421-2": {
+            "type": "featured_collection",
+            "settings": {
+              "collection": "frontpage"
+            }
+          }
+        },
+        "block_order": [
+          "160810542811125421-0",
+          "160810542811125421-1",
+          "160810542811125421-2"
+        ],
+        "settings": {
+          "title": "Collection list",
+          "grid": 3
+        }
+      },
+      "related-products": {
+        "type": "related-products",
+        "settings": {
+          "show_related_products": true,
+          "related_title": "Other fine productsf",
+          "related_grid_num": "4",
+          "related_grid_row": "1",
+          "show_vendor": true
+        }
+      },
+      "hero-1": {
+        "type": "hero",
+        "settings": {
+          "image": "shopify://shop_images/bc-photo-people-collaborate-office-A-generic.jpg",
+          "alignment": "center",
+          "hero_layout": "full_width",
+          "hero_size": "large",
+          "text_size": "large",
+          "title": "Image with text overlay",
+          "text": "<p>Use overlay text to give your customers insight into your brand. Select imagery and text that relates to your style and story.</p>",
+          "button_label": "Shop Now",
+          "button_link": "shopify://collections/all"
+        }
+      },
+      "hero-2": {
+        "type": "hero",
+        "settings": {
+          "image": "shopify://shop_images/a-city-skyline-under-a-sunset.jpg",
+          "alignment": "center",
+          "hero_layout": "full_width",
+          "hero_size": "medium",
+          "text_size": "large",
+          "title": "Image with text overlay",
+          "text": "<p>Use overlay text to give your customers insight into your brand. Select imagery and text that relates to your style and story.</p>",
+          "button_label": "",
+          "button_link": ""
+        }
+      },
+      "list-collections-template": {
+        "type": "list-collections-template",
+        "blocks": {
+          "0de26ab0-2ca2-48ae-aec4-1f8c92d642bf": {
+            "type": "collection",
+            "settings": {
+              "collection": "bags"
+            }
+          }
+        },
+        "block_order": [
+          "0de26ab0-2ca2-48ae-aec4-1f8c92d642bf"
+        ],
+        "settings": {
+          "display_type": "all",
+          "sort": "alphabetical",
+          "grid": 3
+        }
+      },
+      "test": {
+        "type": "test",
+        "blocks": {
+          "ece81643-adcd-4b5f-9dc1-ce3021e1d02f": {
+            "type": "second-section",
+            "settings": {
+              "rich": "",
+              "video-title": "",
+              "video": "https://cdn.shopify.com/s/files/1/0514/1079/6705/files/mov_bbb.mp4?v=1610538106"
+            }
+          }
+        },
+        "block_order": [
+          "ece81643-adcd-4b5f-9dc1-ce3021e1d02f"
+        ],
+        "settings": {
+          "txt": "",
+          "txtarea": "",
+          "textarea1": "",
+          "page": "",
+          "text_clr": "",
+          "custom-menu": "",
+          "check": false
+        }
+      },
+      "collection": {
+        "type": "collection",
+        "settings": {
+          "title": "Featured collection",
+          "collection": "clothing",
+          "grid": 4,
+          "rows": 1,
+          "show_vendor": true,
+          "show_view_all": false
+        }
+      },
+      "collection-template": {
+        "type": "collection-template",
+        "settings": {
+          "layout": "grid",
+          "grid": 4,
+          "rows": 2,
+          "show_collection_image": true,
+          "show_vendor": false,
+          "sort_enable": true,
+          "tags_enable": true
+        }
+      },
+      "product-tab": {
+        "type": "product-tab",
+        "settings": {
+          "show_quantity_selector": false,
+          "show_vendor": false,
+          "enable_payment_button": true,
+          "show_share_buttons": true,
+          "media_size": "medium",
+          "enable_image_zoom": true,
+          "enable_video_looping": false
+        }
+      },
+      "feature-row": {
+        "type": "feature-row",
+        "settings": {
+          "image": "shopify://shop_images/chair-min_1.jpg",
+          "layout": "right",
+          "title": "Chair with text",
+          "text": "<p>Pair large text with an image to give focus to your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+          "button_label": "",
+          "button_link": ""
+        }
+      },
+      "161800482229866552": {
+        "type": "custom-featured-product",
+        "settings": {
+          "title": "Custom Featured Product",
+          "featured_product": "product-customizer-item-customizations"
+        }
+      },
+      "image-bar": {
+        "type": "image-bar",
+        "blocks": {
+          "image-bar-0": {
+            "type": "image",
+            "settings": {
+              "image": "shopify://shop_images/mens-fashion-watch.jpg",
+              "alignment": "center",
+              "link": "",
+              "cta_label": ""
+            }
+          },
+          "image-bar-1": {
+            "type": "image",
+            "settings": {
+              "image": "shopify://shop_images/latte-with-leaf-design.jpg",
+              "alignment": "center",
+              "link": "",
+              "cta_label": ""
+            }
+          },
+          "image-bar-2": {
+            "type": "image",
+            "settings": {
+              "image": "shopify://shop_images/pink-rose-surrounded-by-dark-green.jpg",
+              "alignment": "center",
+              "link": "",
+              "cta_label": ""
+            }
+          }
+        },
+        "block_order": [
+          "image-bar-0",
+          "image-bar-1",
+          "image-bar-2"
+        ],
+        "settings": {
+          "section_height": "medium"
+        }
+      },
+      "header": {
+        "type": "header",
+        "settings": {
+          "align_logo": "left",
+          "logo_max_width": 100,
+          "main_linklist": "new-menu",
+          "message": true,
+          "home_page_only": true,
+          "message_text": "Announce something here",
+          "message_link": "",
+          "color_bg": "#3a3a3a",
+          "color_text": "#ffffff"
+        }
+      },
+      "page-sustain": {
+        "type": "page-sustain",
+        "blocks": {
+          "707ee24f-6ce5-4e8f-a713-d2f555e6c05f": {
+            "type": "text",
+            "settings": {
+              "phase_title": "<span>PHASE 2 <br>\n2022-2023 </span>",
+              "better_html": "<h3> Fewer Pieces + <br> Fewer Materials </h3><h3></h3>",
+              "reduc_textarea": "<p>Refill Program</p>\n\n<p>Product Life Cycle Analysis </p> \n\n<p>Membership in The <a href=\"https://plasticsrecycling.org/membership/how-to-join-apr\" target=\"_blank\">Association of Plastic Recyclers </a></p>\n\n<p>Two-Piece Maximum for Non-Recyclable Componentry  </p>\n\n<p>Two-Material Maximum for All Componentry </p>"
+            }
+          },
+          "13415de1-e4cc-4a2d-a2ba-3dfec2779f29": {
+            "type": "text",
+            "settings": {
+              "phase_title": "<span>PHASE 1 <br>\n2020-2021 </span>",
+              "better_html": "<h3>Better Materials + <br>More Transparency </h3>",
+              "reduc_textarea": "<p>50% Reduction in Virgin Plastic for Full Assortment</p>\n\n<p>100% Recyclable Outer Packaging and FSC-Certified Paper</p>\n\n<p>No Black for Recyclable Pieces</p>\n\n<p>Monochromatic Componentry for Same-Material Pieces </p>\n\n<p>Biorenewable, Environmentally-Friendly Inks</p> \n\n<p>Sustainable Product Attributes</p>\n\n<p>Beauty Product Empties Collection and Recycling Program</p>"
+            }
+          },
+          "98169c6c-bce6-4ad6-a2c9-e2fc6a6f893f": {
+            "type": "text",
+            "settings": {
+              "phase_title": "<span> PHASE 3 <br>\nONGOING </span>",
+              "better_html": "<h3> Loop Program </h3>",
+              "reduc_textarea": "<p>Loop Recycling Program to Recycle and Reuse Our Packaging </p>"
+            }
+          }
+        },
+        "block_order": [
+          "13415de1-e4cc-4a2d-a2ba-3dfec2779f29",
+          "707ee24f-6ce5-4e8f-a713-d2f555e6c05f",
+          "98169c6c-bce6-4ad6-a2c9-e2fc6a6f893f"
+        ],
+        "settings": {
+          "sust-title": "Sustainable <br>\nPackaging <br>\nGuidelines <br>",
+          "sust-para": "<p>\nWe created Versed knowing we wanted to do away with excess and focus on the formula inside the bottle. As part of our commitment to sustainability, we adhere to packaging guidelines to help us continue to march towards a future free from warming. Now, we’re sharing them with you. </p>\n<p>From artwork and design to increased transparency and end-of-life management, these are the Sustainable Packaging Guidelines our team upholds.</p>"
+        }
+      },
+      "product-recommendations": {
+        "type": "product-recommendations",
+        "settings": {
+          "show_product_recommendations": true,
+          "heading": "You may also likegjghfj",
+          "show_vendor": true
+        }
+      },
+      "acc-tab": {
+        "type": "acc-tab",
+        "settings": {
+          "question-1": "Owl Slider",
+          "answer-1": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.",
+          "question-2": "Why do we use it?",
+          "answer-2": "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English.",
+          "question-3": "Rose",
+          "answer-3": "Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source.",
+          "question-4": "TOP PRODUCTS",
+          "answer-4": "There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text."
+        }
+      },
+      "feature-columns": {
+        "type": "feature-columns",
+        "blocks": {
+          "feature-columns-0": {
+            "type": "text_block",
+            "settings": {
+              "enable_image": true,
+              "image": "shopify://shop_images/a-hand-removes-a-sweater-from-a-clothing-rack.jpg",
+              "title": "Add a title or tagline",
+              "text": "<p>Share blog posts, products, or promotions with your customers. Use this text to describe products, share details on availability and style, or as a space to display recent reviews or FAQs.</p>",
+              "button_label": "",
+              "button_link": ""
+            }
+          },
+          "feature-columns-1": {
+            "type": "text_block",
+            "settings": {
+              "enable_image": true,
+              "image": "shopify://shop_images/rack-of-womens-clothing.jpg",
+              "title": "Add a title or tagline",
+              "text": "<p>Share blog posts, products, or promotions with your customers. Use this text to describe products, share details on availability and style, or as a space to display recent reviews or FAQs.</p>",
+              "button_label": "",
+              "button_link": ""
+            }
+          },
+          "feature-columns-2": {
+            "type": "text_block",
+            "settings": {
+              "enable_image": true,
+              "image": "shopify://shop_images/retail-shopping-package.jpg",
+              "title": "Add a title or tagline",
+              "text": "<p>Share blog posts, products, or promotions with your customers. Use this text to describe products, share details on availability and style, or as a space to display recent reviews or FAQs.</p>",
+              "button_label": "",
+              "button_link": ""
+            }
+          }
+        },
+        "block_order": [
+          "feature-columns-0",
+          "feature-columns-1",
+          "feature-columns-2"
+        ],
+        "settings": {
+          "title": "",
+          "align_text": "left"
+        }
+      },
+      "161833695358e04332": {
+        "type": "bx-slider",
+        "settings": {
+          "title": "qwer",
+          "collection": "clothing",
+          "grid": 3,
+          "rows": 1,
+          "show_vendor": true,
+          "show_view_all": false
+        }
+      },
+      "1618355680a067f6db": {
+        "type": "featured-product-tab",
+        "blocks": {
+          "81a06b19-6da6-4bd5-b510-9ce0abc913e7": {
+            "type": "collection",
+            "settings": {
+              "collection": "bags"
+            }
+          },
+          "d2b08524-c0e8-48d0-9f86-539c08b578a3": {
+            "type": "collection",
+            "settings": {
+              "collection": "hybrid-shafts"
+            }
+          }
+        },
+        "block_order": [
+          "81a06b19-6da6-4bd5-b510-9ce0abc913e7",
+          "d2b08524-c0e8-48d0-9f86-539c08b578a3"
+        ],
+        "disabled": true,
+        "settings": {
+          "section_style": "default",
+          "products_per_row": 2,
+          "total_row": 1,
+          "aspect_ratio": "natural",
+          "overline": "Collection",
+          "title": "Featured collection",
+          "subheading": "Add a subheading to provide more details about this collection.",
+          "link_text": "Shop now",
+          "heading_alignment": "center",
+          "text_max_width": 36
+        }
+      },
+      "16183581186657d4ba": {
+        "type": "tabbing-accordian",
+        "settings": {}
+      },
+      "1618416857a1617c85": {
+        "type": "Collection-tab-section",
+        "disabled": true,
+        "settings": {
+          "title": "",
+          "collection": "frontpage",
+          "collection1": "gloves"
+        }
+      },
+      "1618417303f8dee667": {
+        "type": "Collection-tab-section",
+        "disabled": true,
+        "settings": {
+          "title": "",
+          "collection": "accessories-workshop-and-grips",
+          "collection1": "best-selling-collection"
+        }
+      },
+      "1618529242312debea": {
+        "type": "responsive-slider",
+        "blocks": {
+          "00a05b28-0c72-4e25-ac2e-06b075705036": {
+            "type": "slider-image",
+            "settings": {
+              "image": "shopify://shop_images/chair-min_1.jpg"
+            }
+          },
+          "44269988-e5d7-454b-bf89-d1b40d7bfbf3": {
+            "type": "slider-image",
+            "settings": {
+              "image": "shopify://shop_images/pink-rose-surrounded-by-dark-green.jpg"
+            }
+          },
+          "eac35f20-339f-4cc1-a0ec-0253417f204e": {
+            "type": "slider-image",
+            "settings": {
+              "image": "shopify://shop_images/mountain-magic-hour.jpg"
+            }
+          },
+          "91507a6c-fd4a-4dd5-b04c-9f9b2d2e8a34": {
+            "type": "slider-image",
+            "settings": {
+              "image": "shopify://shop_images/pistachio-macaron-on-wicker-tray.jpg"
+            }
+          },
+          "85b30b2a-61b8-466e-bbd7-d365b78bb455": {
+            "type": "slider-image",
+            "settings": {
+              "image": "shopify://shop_images/mother-kissing-newborn.jpg"
+            }
+          },
+          "064892ce-4e36-4051-8b9b-a3a9d266ddac": {
+            "type": "slider-image",
+            "settings": {
+              "image": "shopify://shop_images/hamburger-and-fries.jpg"
+            }
+          },
+          "52285d8a-411a-4b9f-b176-0f9cf205df09": {
+            "type": "slider-image",
+            "settings": {
+              "image": "shopify://shop_images/a-model-perched-on-a-stool-smiles.jpg"
+            }
+          },
+          "7480f0a7-835b-431e-a310-5c6bee643646": {
+            "type": "slider-image",
+            "settings": {
+              "image": "shopify://shop_images/cherry-tomatoes-plated-with-kitchen-scissors.jpg"
+            }
+          }
+        },
+        "block_order": [
+          "00a05b28-0c72-4e25-ac2e-06b075705036",
+          "44269988-e5d7-454b-bf89-d1b40d7bfbf3",
+          "eac35f20-339f-4cc1-a0ec-0253417f204e",
+          "91507a6c-fd4a-4dd5-b04c-9f9b2d2e8a34",
+          "85b30b2a-61b8-466e-bbd7-d365b78bb455",
+          "064892ce-4e36-4051-8b9b-a3a9d266ddac",
+          "52285d8a-411a-4b9f-b176-0f9cf205df09",
+          "7480f0a7-835b-431e-a310-5c6bee643646"
+        ],
+        "settings": {
+          "title": "Responsive Slider"
+        }
+      },
+      "1620434668ce0865ff": {
+        "type": "slideshow",
+        "blocks": {
+          "1620434668ce0865ff-0": {
+            "type": "image",
+            "settings": {
+              "alignment": "center center",
+              "slide_title": "Image slide",
+              "subheading": "Tell your brand's story through images",
+              "button_label": "",
+              "button_link": ""
+            }
+          },
+          "1620434668ce0865ff-1": {
+            "type": "image",
+            "settings": {
+              "alignment": "center center",
+              "slide_title": "Image slide",
+              "subheading": "Tell your brand's story through images",
+              "button_label": "",
+              "button_link": ""
+            }
+          }
+        },
+        "block_order": [
+          "1620434668ce0865ff-0",
+          "1620434668ce0865ff-1"
+        ],
+        "disabled": true,
+        "settings": {
+          "slideshow_height": "adapt",
+          "text_size": "medium",
+          "text_alignment": "center center",
+          "show_overlay": true,
+          "autorotate": false,
+          "autorotate_speed": 5
+        }
+      },
+      "16504101561677a28c": {
+        "type": "Instagram",
+        "settings": {
+          "heading": ""
+        }
+      }
+    },
+    "content_for_index": [
+      "hero-1",
+      "feature-row",
+      "feature-columns",
+      "collection",
+      "hero-2",
+      "quotes",
+      "image-bar",
+      "160810542811125421",
+      "1617992920ae8f27fc",
+      "161800482229866552",
+      "16183581186657d4ba",
+      "161833695358e04332",
+      "1618355680a067f6db",
+      "1618416857a1617c85",
+      "1618417303f8dee667",
+      "1618529242312debea",
+      "1620434668ce0865ff",
+      "16258730865c07feda",
+      "16504101561677a28c"
+    ],
+    "blocks": {
+      "6097499278999377719": {
+        "type": "shopify://apps/globo-mega-menu-navigation/blocks/app-embed/7a00835e-fe40-45a5-a615-2eb4ab697b58",
+        "disabled": false,
+        "settings": {}
+      },
+      "14060646107696862457": {
+        "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+        "disabled": false,
+        "settings": {}
+      },
+      "15301116706794488509": {
+        "type": "shopify://apps/listify-gift-registry/blocks/registry/2414a87c-a9e4-4906-b532-1ca6d3209309",
+        "disabled": false,
+        "settings": {
+          "features": "registry",
+          "trigger_style": "icon_button",
+          "alignment_xy": "center_right",
+          "offset": 0,
+          "trigger_text": "Registry",
+          "button_background_color": "#006e75",
+          "button_text_color": "#ffffff",
+          "button_border_radius": 4
+        }
+      },
+      "319724205969189013": {
+        "type": "shopify://apps/hulk-form-builder/blocks/app-embed/b6b8dd14-356b-4725-a4ed-77232212b3c3",
+        "disabled": false,
+        "settings": {}
+      },
+      "qikify-tmenu-1701320401": {
+        "type": "shopify://apps/qikify-mega-menu-navigation/blocks/app-embed/19d2f1cd-1836-4a32-8937-03df3c601dc8",
+        "disabled": true,
+        "settings": {}
+      }
+    }
+  },
+  "presets": {
+    "Light": {
+      "checkout_body_font": "Source Sans Pro",
+      "social_youtube_link": "",
+      "type_header_base_size": 26,
+      "share_twitter": true,
+      "checkout_sidebar_background_color": "#e8f3f6",
+      "color_small_button_text_border": "#162950",
+      "checkout_input_background_color_mode": "white",
+      "social_pinterest_link": "",
+      "color_button": "#DA2F0C",
+      "color_body_text": "#6d6d6d",
+      "checkout_header_image": "",
+      "color_text": "#162950",
+      "social_instagram_link": "",
+      "checkout_error_color": "#ff6d6d",
+      "social_tumblr_link": "",
+      "checkout_body_background_color": "#ffffff",
+      "color_text_field_text": "#162950",
+      "checkout_sidebar_background_image": "",
+      "image_overlay_opacity": 40,
+      "checkout_heading_font": "Roboto",
+      "share_facebook": true,
+      "favicon": "",
+      "social_facebook_link": "",
+      "social_vimeo_link": "",
+      "checkout_accent_color": "#1990c6",
+      "color_sale_text": "#DA2F0C",
+      "color_button_text": "#ffffff",
+      "share_pinterest": true,
+      "checkout_body_background_image": "",
+      "type_base_font": "muli_n4",
+      "sections": {
+        "footer": {
+          "settings": {
+            "color_footer_bg": "#f8f8f8",
+            "color_footer_text": "#6d6d6d"
+          },
+          "blocks": {
+            "newsletter": {
+              "settings": {},
+              "type": "newsletter"
+            },
+            "link_list": {
+              "settings": {},
+              "type": "link_list"
+            },
+            "text": {
+              "settings": {},
+              "type": "text"
+            }
+          },
+          "type": "footer",
+          "block_order": [
+            "link_list",
+            "text",
+            "newsletter"
+          ]
+        },
+        "hero": {
+          "settings": {
+            "hero_size": "x-large",
+            "text_size": "large",
+            "alignment": "center"
+          },
+          "type": "hero"
+        },
+        "featured-collections": {
+          "settings": {
+            "show_vendor": true,
+            "grid": 3,
+            "rows": 1,
+            "show_view_all": true
+          },
+          "type": "collection"
+        },
+        "1492033809691": {
+          "settings": {},
+          "type": "map"
+        },
+        "collection-template": {
+          "settings": {
+            "layout": "grid",
+            "tags_enable": true,
+            "show_vendor": false,
+            "grid": 2,
+            "show_collection_image": true,
+            "rows": 2,
+            "sort_enable": true
+          },
+          "type": "collection-template"
+        },
+        "1492033924902": {
+          "settings": {
+            "title": ""
+          },
+          "blocks": {
+            "1492033924902-0": {
+              "settings": {
+                "align_text": "center",
+                "width": "100%",
+                "alignment": "center"
+              },
+              "type": "text"
+            }
+          },
+          "type": "custom-content",
+          "block_order": [
+            "1492033924902-0"
+          ]
+        },
+        "article-template": {
+          "settings": {
+            "show_share_buttons": true,
+            "blog_show_date": true,
+            "blog_show_author": true
+          },
+          "type": "article-template"
+        },
+        "product-template": {
+          "settings": {
+            "enable_video_looping": false,
+            "show_vendor": false,
+            "media_size": "medium",
+            "show_share_buttons": true,
+            "enable_image_zoom": true,
+            "show_quantity_selector": false
+          },
+          "type": "product-template"
+        },
+        "blog-template": {
+          "settings": {
+            "layout": "grid",
+            "blog_show_date": false,
+            "blog_show_author": true
+          },
+          "type": "blog-template"
+        },
+        "header": {
+          "settings": {
+            "color_bg": "#162950",
+            "align_logo": "left",
+            "logo_max_width": 135,
+            "color_text": "#ffffff",
+            "logo": "",
+            "message": true,
+            "main_linklist": "main-menu"
+          },
+          "type": "header"
+        },
+        "slideshow": {
+          "settings": {
+            "text_size": "medium",
+            "autorotate": false,
+            "autorotate_speed": 5,
+            "slideshow_height": "medium"
+          },
+          "blocks": {
+            "1492095993817": {
+              "settings": {
+                "image": "",
+                "alignment": "center"
+              },
+              "type": "image"
+            },
+            "slideshow-0": {
+              "settings": {
+                "image": "",
+                "alignment": "center center"
+              },
+              "type": "image"
+            }
+          },
+          "type": "slideshow",
+          "block_order": [
+            "slideshow-0",
+            "1492095993817"
+          ]
+        },
+        "1492096252560": {
+          "settings": {
+            "grid": 3
+          },
+          "blocks": {
+            "1492096252560-1": {
+              "settings": {},
+              "type": "featured_collection"
+            },
+            "1492096252560-0": {
+              "settings": {},
+              "type": "featured_collection"
+            },
+            "1492096252560-2": {
+              "settings": {},
+              "type": "featured_collection"
+            }
+          },
+          "type": "collection-list",
+          "block_order": [
+            "1492096252560-0",
+            "1492096252560-1",
+            "1492096252560-2"
+          ]
+        },
+        "cart-template": {
+          "settings": {
+            "cart_notes_enable": false
+          },
+          "type": "cart-template"
+        },
+        "1492033877875": {
+          "settings": {},
+          "blocks": {
+            "1492033877875-0": {
+              "settings": {},
+              "type": "quote"
+            }
+          },
+          "type": "quotes",
+          "block_order": [
+            "1492033877875-0"
+          ]
+        }
+      },
+      "social_snapchat_link": "",
+      "color_body_bg": "#f8f8f8",
+      "content_for_index": [
+        "hero",
+        "featured-collections",
+        "slideshow",
+        "1492033924902",
+        "1492096252560",
+        "1492033877875",
+        "1492033809691"
+      ],
+      "type_base_size": 18,
+      "color_image_overlay_text": "#ffffff",
+      "color_image_overlay": "#3d3d3d",
+      "color_text_field_border": "#909090",
+      "checkout_logo_position": "left",
+      "checkout_logo_size": "small",
+      "color_borders": "#e4e4e4",
+      "color_text_field": "#ffffff",
+      "checkout_button_color": "#23314e",
+      "type_header_font": "muli_n6",
+      "social_twitter_link": "",
+      "checkout_logo_image": ""
+    },
+    "Default": {
+      "content_for_index": [
+        "hero-1",
+        "feature-row",
+        "feature-columns",
+        "collection",
+        "hero-2",
+        "quotes",
+        "image-bar"
+      ],
+      "sections": {
+        "hero-1": {
+          "settings": {
+            "hero_size": "large",
+            "text_size": "large"
+          },
+          "type": "hero"
+        },
+        "hero-2": {
+          "settings": {
+            "text_size": "large"
+          },
+          "type": "hero"
+        },
+        "feature-row": {
+          "settings": {},
+          "type": "feature-row"
+        },
+        "footer": {
+          "settings": {
+            "show_payment_icons": true
+          },
+          "blocks": {
+            "footer-1": {
+              "settings": {},
+              "type": "newsletter"
+            },
+            "footer-0": {
+              "settings": {},
+              "type": "link_list"
+            }
+          },
+          "type": "footer",
+          "block_order": [
+            "footer-0",
+            "footer-1"
+          ]
+        },
+        "image-bar": {
+          "settings": {},
+          "blocks": {
+            "image-bar-2": {
+              "settings": {},
+              "type": "image"
+            },
+            "image-bar-1": {
+              "settings": {},
+              "type": "image"
+            },
+            "image-bar-0": {
+              "settings": {},
+              "type": "image"
+            }
+          },
+          "type": "image-bar",
+          "block_order": [
+            "image-bar-0",
+            "image-bar-1",
+            "image-bar-2"
+          ]
+        },
+        "header": {
+          "settings": {},
+          "type": "header"
+        },
+        "collection": {
+          "settings": {
+            "grid": 4
+          },
+          "type": "collection"
+        },
+        "feature-columns": {
+          "settings": {
+            "title": ""
+          },
+          "blocks": {
+            "feature-columns-2": {
+              "settings": {},
+              "type": "text_block"
+            },
+            "feature-columns-1": {
+              "settings": {},
+              "type": "text_block"
+            },
+            "feature-columns-0": {
+              "settings": {},
+              "type": "text_block"
+            }
+          },
+          "type": "feature-columns",
+          "block_order": [
+            "feature-columns-0",
+            "feature-columns-1",
+            "feature-columns-2"
+          ]
+        },
+        "quotes": {
+          "settings": {
+            "title": ""
+          },
+          "blocks": {
+            "quotes-0": {
+              "settings": {},
+              "type": "quote"
+            },
+            "quotes-1": {
+              "settings": {},
+              "type": "quote"
+            },
+            "quotes-2": {
+              "settings": {},
+              "type": "quote"
+            }
+          },
+          "type": "quotes",
+          "block_order": [
+            "quotes-0",
+            "quotes-1",
+            "quotes-2"
+          ]
+        }
+      }
+    }
+  }
+}

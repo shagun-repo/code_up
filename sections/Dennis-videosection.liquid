@@ -1,0 +1,79 @@
+<div id="shopify-{{section.id}}" class="shopify-section">
+<div class="page-width">
+        <div class="video-with-text desktop-video">
+          <div class="first-video">
+            <video width="400" controls>
+              <source src="{{ section.settings.video-first}}" type="video/mp4">
+            </video>
+          </div>
+        <h3>{{ section.settings.text-paws }}</h3>
+      
+      <div class="second-video">
+          <video width="400" controls>
+            <source src="{{ section.settings.video-second }}" type="video/mp4">
+          </video>
+      </div>
+        </div>
+  
+      <div class="video-with-text mobile-video">
+        {% unless section.settings.mobile-videost == blank %}
+          <div class="mob-st-video">
+            <video controls playsinline>
+                <source src="{{ section.settings.mobile-videost }}#t=0.001" type="video/mp4">
+            </video>   
+          </div>
+         {% endunless %}
+         <h3>{{ section.settings.text-paws }}</h3> 
+         {% unless section.settings.mobile-videond  == blank %}
+          <div class="mob-st-video">
+            <video controls playsinline>
+              <source src="{{ section.settings.mobile-videond }}#t=0.001" type="video/mp4">
+            </video>
+          </div>
+        {% endunless %}
+      </div>
+    
+</div>
+</div>
+{% schema %}
+  {
+    "name": "Video Section",
+    "class": "video-section",
+    "settings": [
+
+              {
+         "type"  :  "text",
+         "id"    :  "video-first",
+         "label" :  "Video"
+         },
+      {
+         "type"  :  "text",
+         "id"    :  "video-second",
+         "label" :  "Video"
+         },
+      {
+        "type" : "text",
+        "id"   : "mobile-videost",
+        "label":  "Mobile First Video"
+      },
+      {
+        "type" : "text",
+        "id"   :  "mobile-videond",
+        "label":  "Mobile Second Video"        
+      },
+      {
+     "type" : "text",
+        "id" :  "text-paws",
+        "label" : "Paws Title"        
+      }
+
+      
+    ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

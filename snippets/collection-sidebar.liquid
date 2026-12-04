@@ -1,0 +1,38 @@
+<div data-section-id="sidebar" data-section-type="sidebar-section">
+  <nav class="grid__item small--text-center medium-up--one-fifth" role="navigation">
+    <div id="SiteNav" class="site-nav" role="menu">
+      <ul class="list--nav">
+        {% for link in menus[section.settings.main_menu_link_list].links %}
+          {% assign child_list_handle = link.title | handleize %}
+          {% if menus[child_list_handle].links != blank %}
+            <li class="site-nav--has-submenu site-nav__element">
+              <button class="site-nav__link btn--link">
+                {{ link.title }}
+              </button>
+              <ul  class="site-nav__submenu">
+                {% for childlink in menus[child_list_handle].links %}
+                  <li class="{% if childlink.active or collection.current_type == childlink.title or collection.current_vendor == childlink.title %}{% unless forloop.first and childlink.title contains 'All' and current_tags.size > 0 %} site-nav--active {% endunless %}{% endif %}">
+                    <a href="{{ childlink.url }}" class="site-nav__link">{{ childlink.title | escape }}</a>
+                  </li>
+                {% endfor %}
+              </ul> 
+            </li>
+          {% else %}
+            <li class="site-nav__element {% if link.active %}site-nav--active{% endif %}">
+              <a href="{{ link.url }}" class="site-nav__link">{{ link.title }}</a>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+
+    </div>
+  </nav>
+</div>
+
+<div class="collection-head">
+  
+  {{section.settings.head}}
+  
+  
+  {{section.settings.sub-title}}
+</div>

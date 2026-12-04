@@ -1,0 +1,160 @@
+<div id="shopify-{{section.id}}" class="shopify-section  sustain">
+
+  <div class ="main-versed-landing">
+    <div class="wrapper main-versed-inner " id="fullpage-versed">
+      <section class="versed-landing-first custom-lazyload-block" id="panel1">
+        <a name="1"></a>
+        <div class ="versed-landing-first-inner">
+          <div class="versed-landing-first-title" data-aos="flip-up">
+            <h2>{{section.settings.sust-title}} </h2>
+          </div>
+          <div class="versed-landing-first-para" data-aos="flip-left">
+             {{section.settings.sust-para}} 
+          </div>
+        </div>
+      </section>
+     {% if iso_code == "en"  %} 
+      English
+      {% endif %}
+
+     
+          {% for block in section.blocks %}
+       <section class="versed-landing-same-block custom-lazyload-block" id="panel{{ forloop.index | plus: 1}}" >
+         <a name="{{ forloop.index | plus: 1}}"></a>
+        <div class="versed-landing-block-inner">
+          <div class="block-phase-title" data-aos="fade-up"> 
+            {{block.settings.phase_title}}
+          </div>
+          <div class="block-better-title" data-aos="fade-down">
+            {{block.settings.better_html}}
+          </div>
+          <div class="block-paragraph" data-aos="flip-up">
+            {{block.settings.reduc_textarea}}
+          </div>
+           </div>
+      </section>
+          {% endfor %}
+       {% assign filename = "/index.html" %}
+{{ page.url | append: filename }}
+    </div>
+  </div>
+</div>
+
+
+<h2>Modal Example</h2>
+
+<!-- Trigger/Open The Modal -->
+<button id="myBtn">Open contact us Modal</button>
+<!-- The Modal -->
+<div id="myModal" class="modal">
+  <!-- Modal content -->
+  <div class="modal-content">
+    <span class="close">&times;</span>
+      <div class="contact-form form-vertical">
+        {% form 'contact' %}
+          {% if form.posted_successfully? %}
+            <p class="note form-success">
+              {{ 'contact.form.post_success' | t }}
+            </p>
+          {% endif %}
+          {{ form.errors | default_errors }}
+          <div class="grid grid--half-gutters">
+            <div class="grid__item medium-up--one-half">
+              <label for="ContactFormName">{{ 'contact.form.name' | t }}</label>
+              <input type="text" id="ContactFormName" name="contact[name]" value="{% if form[name] %}{{ form[name] }}{% elsif customer %}{{ customer.name }}{% endif %}">
+            </div>
+
+            <div class="grid__item medium-up--one-half">
+
+              <label for="ContactFormEmail" class="{% if form.errors contains 'email' %}label--error{% endif %}">{{ 'contact.form.email' | t }}</label>
+              
+              <input type="email" id="ContactFormEmail" name="contact[email]" autocorrect="off" autocapitalize="off" value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}" class="{% if form.errors contains 'email' %}input--error{% endif %}">
+              
+            </div>
+          </div>
+      <label for="ContactFormPhone">{{ 'contact.form.phone' | t }}</label>
+          <input type="tel" id="ContactFormPhone" name="contact[phone]" pattern="[0-9\-]*" value="{% if form[phone] %}{{ form[phone] }}{% elsif customer %}{{ customer.phone }}{% endif %}">
+         <label for="ContactFormMessage">{{ 'contact.form.message' | t }}</label>
+          <textarea rows="10" id="ContactFormMessage" name="contact[body]">{% if form.body %}{{ form.body }}{% endif %}</textarea>
+          <input type="submit" class="btn" value="{{ 'contact.form.submit' | t }}">
+        {% endform %}
+      </div>
+  </div>
+</div>
+
+<script>
+// Get the modal
+var modal = document.getElementById("myModal");
+// Get the button that opens the modal
+var btn = document.getElementById("myBtn");
+// Get the <span> element that closes the modal
+var span = document.getElementsByClassName("close")[0];
+// When the user clicks the button, open the modal
+btn.onclick = function() {
+  modal.style.display = "block";
+}
+ // When the user clicks on <span> (x), close the modal
+span.onclick = function() {
+  modal.style.display = "none";
+}
+// When the user clicks anywhere outside of the modal, close it
+window.onclick = function(event) {
+  if (event.target == modal) {
+    modal.style.display = "none";
+  }
+}
+</script> 
+
+  
+
+
+{% schema %}
+  {
+    "name": "Sustain Page",
+    "settings": [
+
+{
+"type"  :  "html",
+"id"    :  "sust-title",
+"label" :  "Title"
+},
+{
+"type"  :  "textarea",
+"id"    :  "sust-para",
+"label" :  "Textarea"
+}
+
+
+],
+
+"blocks": [
+            {
+              "type": "text",
+              "name": "Sustain Block Text",
+              "settings": [
+
+                  {
+               "type" : "html",
+               "id"   :  "phase_title",
+               "label":  "Phase Title"
+                 },
+                 {
+                  "type" : "html",
+            	  "id"   : "better_html",
+                  "label":  "Html"
+                  },
+
+                  {
+                  
+                  "type": "textarea",
+                  "id"  :  "reduc_textarea",
+                  "label": "Paragraph"
+                }
+         
+              ]
+            }
+   ]
+
+
+  }
+{% endschema %}

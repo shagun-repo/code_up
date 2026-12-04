@@ -1,0 +1,267 @@
+
+
+  {% assign id = section.id %}
+  {% assign section_style = section.settings.section_style %}
+  
+  {% assign heading_alignment = section.settings.heading_alignment %}
+  {% assign overline = section.settings.overline %}
+  {% assign heading = section.settings.title %}
+  {% assign subheading = section.settings.subheading %}
+  {% assign text_max_width = section.settings.text_max_width %}
+  {% assign link_text = section.settings.link_text %}
+  {% assign total_row = section.settings.total_row %}
+  {% assign products_per_row = section.settings.products_per_row %}
+  {% assign aspect_ratio = section.settings.aspect_ratio %}
+
+
+{% assign total_products = total_row | times: products_per_row %}
+{% assign item_width = '' %}
+
+{% assign modifiers = '' %}
+{% assign modifiers = modifiers | append: ' section--' | append: section_style %}
+
+{% unless section_style == 'contrast' %}
+  {% assign modifiers = modifiers | append: ' section--bordered' %}
+{% endunless %}
+
+{%- case products_per_row -%}
+  {%- when 2 -%}
+    {%- assign item_width = 'one-half' -%}
+  {%- when 3 -%}
+    {%- assign item_width = 'one-third' -%}
+  {%- when 4 -%}
+    {%- assign item_width = 'one-quarter' -%}
+{%- endcase -%}
+
+{% assign grid_modifiers = '' %}
+
+{% assign grid_modifiers = grid_modifiers | append: ' grid-display--' | append: item_width %}
+{% assign grid_modifiers = grid_modifiers | append: ' grid-display--has-products' %}
+{% assign grid_modifiers = grid_modifiers | append: ' grid-display--' | append: aspect_ratio %}
+
+<div class="container">
+<section
+  data-section-id="{{ id }}"
+  data-section-type="featured-collection-grid"
+  class="section featured-collection-grid{{ modifiers }}"
+>
+
+   {% render 'text-block' with id, id: id, modifiers: 'mb5 animation__staggered-children-fade-in', heading_alignment: heading_alignment, text_max_width: text_max_width, overline: overline, heading: heading, subheading: subheading, link: featured_collection.url, link_text: link_text %} 
+
+  <div class="grid-display{{ grid_modifiers }}">
+     <ul id="tabs">
+   {% for block in section.blocks %}
+	  {% assign featured_collection = collections[block.settings.collection] %}
+      <li><a id="tab{{ forloop.index }}">{{ featured_collection.title }}</a></li>
+ 
+  {%- endfor -%}
+    </ul>
+	<div class="tabs_inner">
+      {% for block in section.blocks %}
+	  {% assign featured_collection = collections[block.settings.collection] %}
+<div class="tcontainer" id="tab{{ forloop.index }}C">
+      {%- for product in featured_collection.products limit: total_products -%}
+	  
+        <div class="grid-display__item animates col1">
+          {%
+            render 'tab-product-item', product: product,
+            aspect_ratio: aspect_ratio
+          %}
+        
+	  </div> 
+      {%- endfor -%}
+	  </div>
+	   {% endfor %}
+    </div>
+  </div>
+</section>
+</div>
+<script>
+$(document).ready(function() {    
+
+$('#tabs li a:not(:first)').addClass('inactive');
+$('#tabs li a').first().addClass("active");
+$('.tcontainer').hide();
+$('.tcontainer:first').show();
+    
+$('#tabs li a').click(function(){
+    var t = $(this).attr('id');
+  if($(this).hasClass('inactive')){ //this is the start of our condition 
+    $('#tabs li a').addClass('inactive');           
+    $(this).removeClass('inactive');
+    
+    $('.tcontainer').hide();
+    $('#'+ t + 'C').fadeIn('slow');
+ }
+ 
+
+  
+});
+
+$('#tabs li a').click(function(){
+    $("#tabs li a").removeClass("active");
+    // $(".tab").addClass("active"); // instead of this do the below 
+    $(this).addClass("active"); 
+ });
+});
+</script>
+<style>
+#tabs li a { display:block; }
+</style>
+{% schema %}
+  {
+    "name": "Featured collection Tabs",
+    "class": "feature-tabs-collection",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Section style"
+      },
+      {
+        "type": "select",
+        "id": "section_style",
+        "label": "Style",
+        "default": "default",
+        "options": [
+          {
+            "value": "default",
+            "label": "Default"
+          },
+          {
+            "value": "contrast",
+            "label": "Contrast"
+          }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "Section content"
+      },
+      {
+        "id": "products_per_row",
+        "type": "range",
+        "label": "Columns",
+        "default": 3,
+        "min": 2,
+        "max": 4,
+        "step": 1
+      },
+      {
+        "id": "total_row",
+        "type": "range",
+        "label": "Rows",
+        "default": 2,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "aspect_ratio",
+        "type": "select",
+        "label": "Image aspect ratio",
+        "options": [
+          { "label": "Natural", "value": "natural" },
+          { "label": "Square (1:1)", "value": "square" },
+          { "label": "Landscape (3:2)", "value": "landscape" },
+          { "label": "Portrait (2:3)", "value": "portrait" }
+        ],
+        "default": "natural"
+      },
+      {
+        "type": "text",
+        "id": "overline",
+        "label": "Small heading",
+        "default": "Collection"
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Heading",
+        "default": "Featured collection"
+      },
+      {
+        "type": "textarea",
+        "id": "subheading",
+        "label": "Subheading",
+        "default": "Add a subheading to provide more details about this collection."
+      },
+      {
+        "type": "text",
+        "id": "link_text",
+        "label": "Button text",
+        "default": "Shop now"
+      },
+      {
+        "type": "select",
+        "id": "heading_alignment",
+        "label": "Heading alignment",
+        "default": "center",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          }
+        ]
+      },
+      {
+        "type": "range",
+        "id": "text_max_width",
+        "label": "Max width of text",
+        "min": 16,
+        "max": 50,
+        "step": 1,
+        "default": 36
+      }
+    ],
+
+	"blocks": [
+            {
+              "type": "collection",
+              "name": "collection",
+              "settings": [
+                  {
+                 "id": "collection",
+				"type": "collection",
+				"label": "Collection" 
+                  }
+                  
+         
+              ]
+            }
+     ],
+    "presets": [
+      {
+        "name": "Featured collection Tabs",
+        "category": "Collection"
+      }
+    ]
+  }
+{% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: |-
+    {% render 'text-block' with
+        id: id,
+        modifiers: 'mb5 animation__staggered-children-fade-in',
+        heading_alignment: heading_alignment,
+        text_max_width: text_max_width,
+        overline: overline,
+        heading: heading,
+        subheading: subheading,
+        link: featured_collection.url,
+        link_text: link_text
+      %}
+  to: "{% render 'text-block' with id, id: id, modifiers: 'mb5 animation__staggered-children-fade-in',
+    heading_alignment: heading_alignment, text_max_width: text_max_width, overline:
+    overline, heading: heading, subheading: subheading, link: featured_collection.url,
+    link_text: link_text %}"
+  position: 1673..1955
+{% endcomment %}

@@ -1,0 +1,60 @@
+<div class="wrapper">
+  <div class="brands-content pages-fire-ice">
+     {% render 'breadcrumbs' %}
+     {% for collection in collections  %}        
+         {%- if collection.handle  == page.handle -%}
+           <h1 style="text-align:center;">ABOUT {{ collection.title }}</h1>
+            {{ collection.description }}
+            <div class="row" style="text-align:center;">
+               <img class="brand-inner-img" src="{{  collection.image | img_url: '480x' }}" alt=""> <br/>   
+                  <a href="{{ collection.url }}" class="btn btn-outline-dark btn-md btn-block-xs mb-30">Shop All {{ collection.title }}
+                </a>
+              
+              <div class="social-networks pt-10">
+            <a href="http://www.facebook.com/jewelerstouch" class="network facebook" target="_blank" rel="nofollow noopener" title="Visit Jeweler's Touch on Facebook"><i class="fa fa-facebook-square" aria-hidden="true"></i></a>
+            <a href="http://pinterest.com/jewelerstouch/boards" class="network pinterest" target="_blank" rel="nofollow noopener" title="Visit Jeweler's Touch on Pinterest"><i class="fa fa-pinterest" aria-hidden="true"></i></a>
+            	<a href="https://twitter.com/jewelerstouch" class="network twitter" target="_blank" rel="nofollow noopener" title=""><i class="fa fa-twitter" aria-hidden="true"></i></a>
+            </div>
+            </div>
+           <div class="main-brand-section">
+            {% if collection.products_count != 0 %}
+                    <h2>SHOP {{ collection.title }}</h2>
+
+                 <div class="brands">
+                   <div class="slider-b owl-carouselcol">
+                     {% for product in collections[page.handle].products %} 
+                       {% if product != blank %}
+                        <div class="item s-brand"><a href="{{ product.url}}">
+                          <img src="{{ product.featured_image | product_img_url: 'medium' }}" alt=""></a>
+                        </div>
+                         {% endif %}
+                     {% endfor %}  
+                   </div>
+                </div>
+          {%- endif -%}  
+          {%- endif -%}             
+  {% endfor %}
+      {{ page.content }}
+    </div>
+  </div>
+{% assign currentCollection = page.url %}
+      <div class="prev-next-links">
+      {% for link in linklists['collections'].links %}
+            {% if link.url == currentCollection %}
+              {% assign currentIndex = forloop.index %}
+              {% assign previousIndex = currentIndex | minus:1 %}
+      	      {% assign nextIndex = currentIndex | plus:1 %}
+      	    {% endif %}
+      {% endfor %}
+      {% for link in linklists['collections'].links %}
+    	 {% if forloop.index == previousIndex %}
+    	    <a class="prev-collection-link" href="{{ link.url }}">Previous</a>           
+         {% elsif forloop.index == nextIndex %}
+            <a class="mid-view-btn" href="https://jewelers-touch-brea.myshopify.com/pages/brands">View All</a>
+    	    <a class="next-collection-link" href="{{ link.url }}"> Next</a>
+    	{% endif %}
+      {% endfor %}   
+      </div>
+</div>
+{% section 'section-contact-form'  %} 
+

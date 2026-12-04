@@ -1,0 +1,79 @@
+<div id="shopify-section-[id]" class="shopify-section">
+  <div class="page-width">
+  {% case section.settings.grid %}
+    {% when 2 %}
+      {%- assign max_height = 530 -%}
+      {%- assign grid_item_width = 'medium-up--one-half' -%}
+    {% when 3 %}
+      {%- assign max_height = 345 -%}
+      {%- assign grid_item_width = 'small--one-half medium-up--one-third' -%}
+    {% when 4 %}
+      {%- assign max_height = 250 -%}
+      {%- assign grid_item_width = 'small--one-half medium-up--one-quarter' -%}
+    {% when 5 %}
+      {%- assign max_height = 195 -%}
+      {%- assign grid_item_width = 'small--one-half medium-up--one-fifth' -%}
+  {% endcase %}
+  
+  {%- assign collection = collections[section.settings.collection]-%}
+
+  <h2> {{collection.title}}</h2>
+   <ul class="grid grid--uniform grid--view-items">
+    {% for product in collection.products %}
+     <li class="grid__item grid__item--{{section.id}} {{ grid_item_width }}">
+       <div class="grid-view-item">
+  <span class="visually">{{ product.title }}</span>
+  <img src="{{ product.featured_image | img_url: 'small' }}">
+       </div>
+     </li>
+     {% endfor %}</ul>
+  
+  
+<!--   {% assign product_item = all_products[section.settings.product] %}
+   {% if product_item.title != blank %}
+    <h1>  {{ product_item.title }}</h1><br>
+    {% endif %}
+     <h3>  {{product_item.price}}</h3><br>
+   {{product_item.description}} 
+  {{product_item.image}}  -->
+  
+  
+</div>
+
+</div>
+
+
+{% schema %}
+  {
+    "name": "Section name",
+    "settings": [
+{
+   "type": "collection",
+   "id": "collection",
+   "label": "Featured collection asd"
+}
+],
+
+
+
+
+"presets": [
+      {
+        "category": "Collection",
+        "name": "Collection"
+        
+        
+      }
+    ]
+
+
+
+
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

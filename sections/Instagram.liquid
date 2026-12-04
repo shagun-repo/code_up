@@ -1,0 +1,57 @@
+<div id="instagram-feed2">
+  
+</div>
+
+{{ 'instafeed.js' | asset_url | script_tag }}
+
+<script>
+    (function($){
+        $(window).on('load', function(){
+            $.instagramFeed({
+                'username': 'kumikookoonofficial',
+                'container': "#instagram-feed2",
+                'display_profile': true,
+                'display_biography': true,
+                'display_gallery': true,
+                'callback': null,
+                'styling': true,
+                'items': 8,
+                'items_per_row': 4,
+                'margin': 1 
+            });
+        });
+    })(jQuery);
+</script>
+
+{% schema %}
+ {
+    "name": "Instagram",
+    "class": "index-instagram perk-insta",
+    "settings": [
+        {
+            "type": "html",
+            "id": "heading",
+            "label": {
+                "en": "Heading",
+                "de": "Überschrift",
+                "es": "Encabezado",
+                "fr": "Rubrique",
+                "pt-PT": "Título"
+            }
+        }
+     ],
+    "presets": [
+        {
+            "name":"Instagram Feed",
+            "category":  "Instagram Feed"
+           
+        }
+    ]
+}
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

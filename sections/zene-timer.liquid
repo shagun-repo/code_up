@@ -1,0 +1,32 @@
+ <div class="sales_timer">
+   {% render 'product-timer' %}
+  </div>
+
+******Snippet*************
+{{ 'jquery-syotimer-min.js' | asset_url | script_tag }}
+<script>
+jQuery(function($){
+
+    $('#periodic-timer_period_minutess').syotimer({
+        year: 2020,
+        month: 7,
+        day: 9,
+        hour: 0,
+        minute: 0,
+        layout: 'dhms',
+        headTitle:
+            '<h2>' +
+               '<span>Hurry,Stock is</span><br> selling fast!'+
+            '</h2>',
+        doubleNumbers: false,
+        effectType: 'opacity',
+
+        periodUnit: 'h',
+        periodic: true,
+        periodInterval: 24  
+    });
+
+
+});
+</script>
+<div id="periodic-timer_period_minutess"></div>

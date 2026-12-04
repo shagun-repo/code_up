@@ -1,0 +1,385 @@
+<div id="shopify-section-featured-col-snipp" class="shopify-section jsFeaturedCollection">
+  
+{% if product.metafields.bundle_product.product_id  != blank %}
+ <div class="pair_save_product custom-pair-test">
+
+   <span style="display:none;">{{product.metafields.bundle_product.product_id}}</span>
+            {% for prod in collections.all.products %}
+            
+					{% if prod.id == product.metafields.bundle_product.product_id %}
+						   
+						<div class="pair_left"> <span>{{section.settings.ptitle}}</span><img src="{{ prod.featured_image | img_url: 'small' }}" alt="{{ prod.title | escape }}"></div>
+						
+						<div class="pair_right">
+						<div class="custom-desc">{{ prod.title }}<br>add to your order to save 20%<br>
+                          <span style="text-decoration: line-through;">{{ prod.price | money }}</span> - {{ prod.price | times: 0.8  | money }}
+                          
+                          </div>
+						<form method="post" action="/cart/add">
+						<input type="hidden" name="id" value="{{ prod.variants.first.id }}" />
+
+						<input type="submit" value="Add to cart" class="btn ajax-submit" />
+						</form>
+						</div>
+					 {% endif %}
+			 {% endfor %}
+</div>			 
+{% endif %}
+  
+  
+<!-- <div>
+		{%assign custom_attributes = product.metafields.related_product %}
+		{%if custom_attributes.size > 0 %}
+		<div class="featured-attributes-wrapper">
+		<div class="featuresContainter alignLeftHalf">
+		<ul>
+		{% for field in custom_attributes %}
+		{% assign attribute_code = field | first %}
+		{% assign attribute_value = field | last %}
+		<li class="custom-attribute-item">
+		
+	<span class="custom-attribute-value">{{attribute_value}}</span> 
+          
+          
+       {% if product.metafields.related_product.product_first != blank %}
+ <div>
+    {% for prod in collections.all.products %}
+            
+					{% if prod.id == attribute_value %}
+						   
+					 <span>{{prod.title}}</span>
+                       <img src="{{ prod.featured_image | img_url: 'small' }}" alt="{{ prod.title | escape }}">
+						{{ prod.price | money }}
+                          
+                          
+						<form method="post" action="/cart/add">
+						<input type="hidden" name="id" value="{{ prod.variants.first.id }}" />
+
+						<input type="submit" value="Add to cart" class="btn ajax-submit" />
+						</form>
+						
+					 {% endif %}
+			 {% endfor %}
+</div>			 
+{% endif %}
+		</li>
+		{% endfor %}
+		</ul>
+		</div>
+		</div>
+		{%endif%}
+</div>  -->
+ 
+  <div class="product_text_faq">
+    
+        <dl class="accordion">
+{% if product.metafields.global.howto != blank %}
+ <dt><a href="#"><small class="right">&#43;</small>How To Apply</a></dt>
+ <dd>{{ product.metafields.global.howto }}</dd>
+          {% endif %}
+{% if product.metafields.global.ingredients != blank %}
+ <dt><a href="#"><small class="right">&#43;</small>Ingredient List</a></dt>
+ <dd>{{ product.metafields.global.ingredients }}
+   {% if product.metafields.global.all_ingredients != blank %}
+   		<a href="#ex" class="view-video" rel="modal:open">see all ingredients </a></dd> 
+          <div id="ex" class="modal custom-modal">
+            <dd>{{ product.metafields.global.all_ingredients }}</dd>
+          </div>
+         {% endif %} 
+          {% endif %}
+{% if product.metafields.global.faq != blank %}          
+          <dt><a href="#"><small class="right">&#43;</small>FAQs</a></dt>
+ <dd>{{ product.metafields.global.faq }}</dd>
+          {% endif %}
+</dl>
+        <div class="poduct_txt">
+         {{section.settings.pdhtml}}
+        </div>
+  </div>
+  
+ {% comment %}Logic and variables{% endcomment %}
+{%- assign id = 'featured-col-snipp' -%}
+{%- assign limit = settings.products_limit -%}
+{%- assign col = settings.collection | handleize -%}
+{%- assign products = collections[col].products -%}
+{%- assign products_per_row = settings.products_per -%}
+{%- assign mobile_products_per_row = settings.mobile_products_per_row -%}
+{%- assign align_height = settings.align_height -%}
+{%- assign height = settings.collection_height -%}
+{%- assign width = settings.colwidth -%}
+{%- assign show_gutter = settings.show_gutter -%}
+{%- assign padding_top = settingscolpadding_top -%}
+{%- assign padding_bottom = settings.colpadding_bottom -%}
+{%- assign animation = settings.colanimation | default: 'none' -%}
+{% comment %}Advanced{% endcomment %}
+{%- assign css_class = settings.css_class -%}
+{%- assign custom_css = settings.custom_css -%}
+
+{% comment %} Assign product length to be selected limit for onboarding {% endcomment %}
+{% if col != blank and products != blank %}
+  {%- assign section_onboarding = false -%}
+{% else %}
+  {%- assign section_onboarding = true -%}
+{% endif %}
+
+{% comment %} Check to see if enough products available to create slide {% endcomment %}
+{% if settings.collection_style == 'slider' %}
+  {% if settings.products_limit > products_per_row and collections[col].all_products_count > products_per_row %}
+    {%- assign layout = 'slider' -%}
+  {% else %}
+    {%- assign layout = 'grid' -%}
+  {% endif %}
+{% else %}
+  {%- assign layout = 'grid' -%}
+{% endif %}
+
+{% comment %} Section specific CSS {% endcomment %}
+{% style %}
+  #shopify-section-{{ id }} {
+    padding-top: {{ padding_top }}px;
+    padding-bottom: {{ padding_bottom }}px;
+    {% if width == 'wide' %}
+      width: 100%;
+    {% endif %}
+  }
+  {% render 'css-loop',
+          css: custom_css,
+          id: id
+  %}
+{% endstyle %}
+
+{% comment %} HTML markup {% endcomment %}
+<section id="productvideo" class="section
+                {{ css_class }}
+                is-width-{{ width }}
+                {% if show_gutter == false %}
+                  has-no-side-gutter
+                  has-background
+                {% else %}
+                  has-gutter-enabled
+                {% endif %}
+                "
+                {% if animation != "none" %}
+                  data-scroll-class="{{ animation }}"
+                {% endif %}>
+  
+    <div class="container">
+      
+     
+      
+    </div>
+  
+
+  <div class="container has-column-padding-bottom featured-collection layout--{{ layout }} masonry--{{ settings.enable_masonry_layout }} is-justify-center">
+<!--    <div class="ctmm-product-feature-class extra-section">
+     <div class="heading-wrapper--alsolike
+            heading-wrapper
+            heading-wrapper--none
+            one-whole column
+            is-flex
+            is-flex-column
+            is-align-left
+            text-align-left">
+  <span class="alsolike__title title">
+    
+
+      You may also like
+
+    
+  </span>
+  
+</div>
+     {% if section_onboarding == false %}
+      {% comment %} Loop through products {% endcomment %}
+      {% if layout == 'slider' %}
+        {% if collections[col].all_products_count > 0 %}
+          {% render 'product-slider',
+                  limit: limit,
+                  products: products,
+                  skip_product: product,
+                  products_per_row: products_per_row,
+                  mobile_products_per_row: mobile_products_per_row,
+                  per_slide: products_per_row,
+                  align_height: align_height,
+                  height: height,
+                  show_gutter: show_gutter
+                  featured_collection: col
+          %}
+    
+        {% endif %}
+      {% else %}
+        {% if collections[col].all_products_count > 0 %}
+          {% render 'product-loop-single-product',
+                  limit: limit,
+                  products: products,
+                  skip_product: product,
+                  products_per_row: products_per_row,
+                  mobile_products_per_row: mobile_products_per_row,
+                  align_height: align_height,
+                  height: height,
+            discount_text  : discount_text
+          %}
+        {% endif %}
+      {% endif %}
+    {% else %}
+
+      {% comment %} Placeholder images {% endcomment %}
+      {% for i in (1..10) %}
+        <div class="collection__item
+            one-fifth
+            {% if mobile_products_per_row == '1' %}
+              small-down--one-whole
+            {% else %}
+              small-down--one-half
+            {% endif %}
+            thumbnail column">
+          {% capture num %}{% cycle "1", "2", "3", "4", "5", "6" %}{% endcapture %}
+          {{ 'product-' | append: num | placeholder_svg_tag: 'placeholder-svg placeholder-svg--product' }}
+        </div>
+      {% endfor %}
+    {% endif %}
+    </div> -->
+    
+    
+    <div class="ctmm-product-feature-class extra-section">
+      <div class="heading-wrapper--alsolike">
+        <span class="alsolike__title title">
+          You may also like
+        </span>
+      </div>
+		{%assign custom_attributes = product.metafields.related_product %}
+		{%if custom_attributes.size > 0 %}
+		
+		{% for field in custom_attributes %}
+		{% assign attribute_code = field | first %}
+		{% assign attribute_value = field | last %}
+		<div class="custom-attribute-item one-half medium-down--one-half">
+		
+<!-- 		<span class="custom-attribute-value">{{attribute_value}}</span> -->
+          
+          
+       {% if product.metafields.related_product.product_first != blank %}
+          <div class="product-wrap">
+            {% for prod in collections.all.products %}
+
+            {% if prod.id == attribute_value %}
+
+            <div class="reveal">
+              <img src="{{ prod.featured_image.src | img_url: '200x200' }}" alt="{{ prod.title | escape }}">
+              <img class="hidden" src="{{ prod.images.last | img_url: '200x200' }}" alt="{{ prod.title | escape }}">
+            </div>
+            <div class="product-thumbnail text-align-center">
+              <a class="product-thumbnail__title" href="#">{{ prod.title}}</a>
+              <span class="product-thumbnail__price price">
+                <span class="money">{{ prod.price | money }} </span></span>
+              
+              
+              <span class="shopify-product-reviews-badge" data-id="{{ product.id }}"></span>
+            </div>
+          <form  class="product-cell-forms text-align-center" method="post" action="/cart/add">
+              <input type="hidden" name="id" value="{{ prod.variants.first.id }}" />
+
+              <input type="submit" value="Add to cart" class="btn ajax-submit" />
+            </form>
+
+            {% endif %}
+            {% endfor %}
+          </div>			 
+{% endif %}
+          </div>
+		{% endfor %}
+		
+		
+		{%endif%}
+</div> 
+    
+    
+    
+    
+    
+  </div>
+</section>
+
+{% comment %} JavaScript {% endcomment %}
+<script
+  type="application/json"
+  data-section-id="{{ id }}"
+  data-section-data
+>
+  {
+    "enable_masonry_layout": {{ settings.enable_masonry_layout | json }},
+    "collection_style": {{ layout | json }},
+    "products_per": {{ settings.products_per_row | json}},
+    "products_available": {{ collections[col].all_products_count | json }},
+    "products_limit": {{ settings.products_limit | json }},
+    "align_height": {{ settings.align_height | json }}
+  }
+</script>
+<script data-theme-editor-load-script src="{{ 'z__jsFeaturedCollection.js' | asset_url }}"></script> 
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-modal/0.9.1/jquery.modal.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-modal/0.9.1/jquery.modal.min.css" />
+
+
+
+
+
+
+**********************************************metafield with featured image**********************************
+<div class="ctmm-product-feature-class extra-section">
+      <div class="heading-wrapper--alsolike">
+        <span class="alsolike__title title">
+          You may also like
+        </span>
+      </div>
+      {%assign custom_attributes = product.metafields.related_product %}
+      {%if custom_attributes.size > 0 %}
+
+      {% for field in custom_attributes %}
+      {% assign attribute_code = field | first %}
+      {% assign attribute_value = field | last %}
+      <div class="custom-attribute-item one-half
+
+
+                  medium-down--one-half">
+
+        <!-- 		<span class="custom-attribute-value">{{attribute_value}}</span> -->
+
+
+        {% if product.metafields.related_product.product_first != blank %}
+        <div class="product-wrap">
+          {% for prod in collections.all.products %}
+
+          {% if prod.id == attribute_value %}
+
+          <div class="reveal">
+            <img src="{{ prod.featured_image.src | img_url: '200x200' }}" alt="{{ prod.title | escape }}">
+            <img class="hidden" src="{{ prod.images.last | img_url: '200x200' }}" alt="{{ prod.title | escape }}">
+          </div>
+          <div class="product-thumbnail text-align-center">
+            <a class="product-thumbnail__title" href="#">{{ prod.title}}</a>
+            <span class="product-thumbnail__price price">
+              <span class="money">{{ prod.price | money }} </span></span>
+
+
+            <span class="shopify-product-reviews-badge" data-id="{{ product.id }}"></span>
+          </div>
+          <form  class="product-cell-forms text-align-center" method="post" action="/cart/add">
+            <input type="hidden" name="id" value="{{ prod.variants.first.id }}" />
+
+            <input type="submit" value="Add to cart" class="btn ajax-submit" />
+          </form>
+
+          {% endif %}
+          {% endfor %}
+        </div>			 
+        {% endif %}
+      </div>
+      {% endfor %}
+
+
+      {%endif%}
+    </div> 
+
+    

@@ -1,0 +1,46 @@
+{% unless list_collections_linklist.empty? %}
+
+  <div class="collections grid grid--gallery">
+   
+    {% for link in list_collections_linklist.links %}
+      {% if link.type != 'collection_link' %}
+        {% continue %}
+      {% endif %}
+
+      {% include 'collection_item', collection: link.object, collection_url: link.url, collection_title: link.title  %}
+    {% endfor %}
+  </div>
+{% else %}
+{% assign coll_url = collection.handle %}
+
+{% assign navigation_menu = linklists[coll_url] %}
+{% assign subCat = "" %}
+{% for link in navigation_menu.links %}
+	{% assign title = link.title %}
+
+	{% if forloop.first == true %}
+		{% assign subCat = subCat | append : title %}
+	{% else %}
+       {% assign subCat = subCat | append : ',' | append : title %}
+    {% endif %}
+{% endfor %}
+{% assign subCategoriesArray = subCat | split: "," %}
+
+  {% if allow_all_collections %}
+    <div class="custom-section">
+     
+      {% for collection in collections %}
+      	{% assign collTitle =  collection.title %}
+      	
+              {% unless collection.handle == 'frontpage' %}
+      			
+      			{%- if subCategoriesArray contains collTitle -%}
+                	{% include 'collection_item', collection: collection, collection_url: collection.url, collection_title: collection.title %}
+              	{% endif %}
+      		  {% endunless %}
+      		
+      
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endunless %}

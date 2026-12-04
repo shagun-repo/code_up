@@ -1,0 +1,74 @@
+.main-content-stain {background: #e5eeea;}
+.main-content-stain .page-main--wrapper {padding: 0px;}
+.main-content-stain .page-main--wrapper .main-versed-landing {max-width: 1300px;margin: 0px auto;    width: 95%;padding-bottom:30px;}
+.main-content-stain .page-main--wrapper .main-versed-landing .versed-landing-first .versed-landing-first-inner {max-width: 1100px;margin: 0px auto;}
+.main-content-stain .page-main--wrapper .main-versed-landing .versed-landing-first .versed-landing-first-inner .versed-landing-first-title {width: 50%;float: left;}
+.main-content-stain .page-main--wrapper .main-versed-landing .versed-landing-first .versed-landing-first-inner .versed-landing-first-para {width: 50%;float: left;}
+.main-content-stain .page-main--wrapper .main-versed-landing .versed-landing-first {width: 100%;   display: inline-block;padding:180px 0px;}
+.main-content-stain .page-main--wrapper .main-versed-landing .versed-landing-first .versed-landing-first-inner .versed-landing-first-title h2{margin: 0px;font-size:56px;font-weight:bold;font-family:"Cartograph-Mono", Roboto, sans-serif;line-height:75px;margin-top:-10px;letter-spacing:3px;}
+.main-content-stain .page-main--wrapper .main-versed-landing .versed-landing-first .versed-landing-first-inner .versed-landing-first-para p{font-size:18px;font-weight:normal;line-height:35px;letter-spacing:1px;}
+.main-content-stain .versed-landing-same-block {border-top:3px solid black;padding: 120px 0px;width: 100%;display: inline-block;}
+.main-content-stain .versed-landing-same-block .block-paragraph {width: 50%;float: left;}
+.main-content-stain .versed-landing-same-block .block-better-title {width: 35%;float: left;}
+.main-content-stain .versed-landing-same-block .block-phase-title {width:15%;float: left;}
+.main-content-stain .versed-landing-same-block .block-phase-title span{font-size:14px;font-weight:normal;line-height:1;font-family:"Cartograph-Mono", Roboto, sans-serif;}
+.main-content-stain .versed-landing-same-block .block-better-title h3{font-size:29px;font-weight:bold;margin-top:-10px;}
+.main-content-stain .versed-landing-same-block .block-paragraph p {font-size:16px;font-weight:normal;margin-bottom:22px;font-family:"Cartograph-Mono", Roboto, sans-serif;}
+.landing-page-versed h3 {font-size:26px;letter-spacing: 0px;}
+.landing-page-versed p {font-size: 16px;font-family:"Cartograph-Mono", Roboto, sans-serif;}
+.landing-page-versed .homepage-featured-box-btn {max-width: 300px;letter-spacing: 0px;font-size:13px;
+font-family:"Cartograph-Mono", Roboto, sans-serif;padding:0px;height:45px;}
+.landing-page-versed .mobile-image {display: none;}
+.landing-page-versed #image-with-text-overlay .homepage-featured-content-box-inner{padding-left:0px;}
+.main-content-stain .page-main--wrapper .main-versed-landing #fullpage-versed {padding: 0px;}
+.main-content-stain .versed-landing-same-block .block-paragraph p a {text-decoration: underline;}
+
+/* ================media querry=============================== */
+
+@media only screen and (min-width: 320px) and (max-width:768px){
+	
+	
+.main-content-stain .page-main--wrapper .main-versed-landing {padding: 0px 15px;}
+.main-content-stain .page-main--wrapper .main-versed-landing .versed-landing-first .versed-landing-first-inner .versed-landing-first-title{width: 100%;float: left;margin-bottom:50px;}
+.main-content-stain .page-main--wrapper .main-versed-landing .versed-landing-first .versed-landing-first-inner .versed-landing-first-para {width: 100%;float: left;margin-bottom:50px;}	
+.main-content-stain .page-main--wrapper .main-versed-landing .versed-landing-first .versed-landing-first-inner .versed-landing-first-title h2 {font-size: 38px;letter-spacing: 0px;line-height:50px;margin-top: 0;}	
+.main-content-stain .page-main--wrapper .main-versed-landing .versed-landing-first {padding: 70px 0px;}
+.main-content-stain .versed-landing-same-block .block-phase-title {width: 100%;float: left;    margin-bottom: 50px;}
+.main-content-stain .versed-landing-same-block .block-better-title {width: 100%;float: left;    margin-bottom: 50px;}
+.main-content-stain .versed-landing-same-block .block-paragraph {width:100%;float:left;margin-bottom: 50px;}
+.main-content-stain .versed-landing-same-block {padding: 70px 0px;}
+.main-content-stain .versed-landing-same-block .block-better-title h3 br {display: none;}
+.main-content-stain .versed-landing-same-block .block-better-title h3 {font-size: 28px;margin-top:0px;}	
+.main-content-stain .page-main--wrapper .main-versed-landing {padding-bottom: 0px;}	
+.landing-page-versed .mobile-image {display: block;}
+.landing-page-versed .desktop-image {display: none;}	
+.landing-page-versed .mobile-image img {width: 100%;}	
+.landing-page-versed h3{font-size:20px;}
+.landing-page-versed p {margin-top: 25px;margin-bottom: 25px;}	
+.landing-page-versed #image-with-text-overlay {padding: 25px 0px;}
+.main-content-stain .page-main--wrapper .main-versed-landing .versed-landing-first .versed-landing-first-inner .versed-landing-first-para p{margin-bottom:30px;}
+.landing-page-versed #image-with-text-overlay .homepage-featured-content-box-inner {padding-left:20px;}
+.landing-page-versed p {font-size: 19px;text-align:center;}
+
+}
+
+@media only screen and (min-width:769px) and (max-width:991px){
+	
+.main-content-stain .page-main--wrapper .main-versed-landing .versed-landing-first .versed-landing-first-inner .versed-landing-first-title h2{font-size:40px;line-height:50px;}
+.main-content-stain .page-main--wrapper .main-versed-landing .versed-landing-first {padding:120px 0px;}
+.main-content-stain .versed-landing-same-block {padding: 90px 0px;}
+.main-content-stain .versed-landing-same-block .block-better-title h3 br {display: none;}
+.main-content-stain .versed-landing-same-block .block-better-title h3{font-size: 22px;}
+.landing-page-versed h3{font-size: 21px;}
+.landing-page-versed p{font-size: 17px;}
+.landing-page-versed .homepage-featured-box-btn{max-width: 300px;}
+	
+}
+
+@media only screen and (min-width:992px) and (max-width:1199px){
+
+.main-content-stain .versed-landing-same-block .block-better-title h3 {font-size: 26px;}
+.landing-page-versed h3 {font-size: 28px;}
+.landing-page-versed .homepage-featured-box-btn{max-width:300px;}	
+	
+}

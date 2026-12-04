@@ -1,0 +1,98 @@
+{{ 'jquery.bxslider.css' | asset_url | stylesheet_tag }}
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>  
+<script src="https://cdn.jsdelivr.net/bxslider/4.2.12/jquery.bxslider.min.js"></script>
+
+<div class="slider_section">
+ <div class="slider_inner">
+ <div class="desktop_slider inslider">
+  <div class="slideshow">
+   {%- for block in section.blocks -%}
+    <div><a href="{{ block.settings.banner_link }}">
+      <img src="{{ block.settings.image | img_url: 'original'}}" loading="lazy" style="width:100%"></a>{% if block.settings.text %}<a href="{{ block.settings.banner_link }}">{{ block.settings.text }}</a>{% endif %}</div>
+	{%- endfor -%} 
+  </div>
+  </div>
+  <div class="mobile_slider inslider">
+   <div class="slideshowm ">
+   {%- for block in section.blocks -%}
+    <div><a href="{{ block.settings.banner_link }}"><img src="{{ block.settings.mimage | img_url: 'original'}}" loading="lazy" style="width:100%"></a>
+		{% if block.settings.text %}<a href="{{ block.settings.banner_link }}">{{ block.settings.text }}</a>{% endif %}
+	</div>
+	{%- endfor -%} 
+   </div>
+  </div>
+  </div>
+</div> 
+  <script>
+   $.noConflict();
+   jQuery( document ).ready(function( $ ) {
+     $('.slideshow').bxSlider({
+       auto: true,
+        speed: 2000,
+       pager: false,
+     nextText: '<i class="fa fa-angle-right"></i>',
+        prevText: '<i class="fa fa-angle-left"></i>'
+     });
+    });
+	jQuery( document ).ready(function( $ ) {
+      $('.slideshowm').bxSlider({
+        auto: true,
+        speed: 2000,
+         pager: false,
+      nextText: '<i class="fa fa-angle-right"></i>',
+        prevText: '<i class="fa fa-angle-left"></i>'
+      });
+    });
+  </script>
+
+{% schema %}
+{
+  "name": "Index Slideshow",
+  "class": "index-slideshow",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Slider Settings"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slider_list",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Desktop Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "mimage",
+          "label": "Mobile Image"
+        },
+		{
+          "type": "text",
+          "id": "text",
+          "label": "Button Text",
+          "info": "Button Text"
+        },
+        {
+          "type": "url",
+          "id": "banner_link",
+          "label": "Link",
+          "info": "Optional. If button hide and link set = image is link"
+        }
+
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Index Slideshow",
+      "category": "Sliders"
+    }
+  ]
+}
+{% endschema %}

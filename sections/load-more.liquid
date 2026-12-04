@@ -1,0 +1,228 @@
+        {% if mode == 'collection' %}
+          <div id="product-list">
+          {% for product in results.products %}  
+
+            {% render 'product-block',
+              product: product,
+              product_class: product_class,
+              i: forloop.index,
+              show_vendor: section.settings.show_vendor
+            %}
+
+          {% endfor %}   
+          </div>
+        {% endif %
+
+
+{% assign show_scroll_button = false %}
+<div class="load-more-container">
+    {% if paginate.pages > 1 %}
+        <a href="{{ paginate.next.url }}" class="load-more-btn btn">Load More</a>
+        <a href="#" class="view-all-btn btn">View All</a>
+    {% endif %}
+</div>
+    </div>
+  </div>
+  </div>
+
+
+
+
+<script>
+$(document).on("click", ".load-more-btn", function (e) {
+    e.preventDefault();
+    var $btn = $(this);
+    var nextPageUrl = $btn.attr("href");
+
+    if (!nextPageUrl || $btn.hasClass("disabled")) return;
+
+    // Save next page URL in sessionStorage
+    sessionStorage.setItem("lastCollectionPage11", nextPageUrl);
+
+    $.get(nextPageUrl, function (data) {
+        var newProducts = $(data).find("#product-list .product-block");
+        $("#product-list").append(newProducts);
+
+        var nextPageLink = $(data).find(".load-more-btn").attr("href");
+
+        if (nextPageLink) {
+            $btn.attr("href", nextPageLink);
+        } else {
+            // Completely remove buttons when last page is reached
+            $(".load-more-btn, .view-all-btn").remove();
+        }
+    });
+});
+
+// View All Functionality
+$(document).on("click", ".view-all-btn", function (e) {
+    e.preventDefault();
+
+    function loadNextPage(url) {
+        if (!url) {
+            // Remove buttons when all products are loaded
+            $(".load-more-btn, .view-all-btn").remove();
+            return;
+        }
+
+        $.get(url, function (data) {
+            var newProducts = $(data).find("#product-list .product-block");
+            $("#product-list").append(newProducts);
+
+            var nextPageLink = $(data).find(".load-more-btn").attr("href");
+            if (nextPageLink) {
+                loadNextPage(nextPageLink); // Recursively load all pages
+            } else {
+                $(".load-more-btn, .view-all-btn").remove();
+            }
+        });
+    }
+
+    var nextPageUrl = $(".load-more-btn").attr("href");
+    if (nextPageUrl && !$(".load-more-btn").hasClass("disabled")) {
+        loadNextPage(nextPageUrl);
+    }
+});
+
+// Restore Load More button on page reload
+$(document).ready(function () {
+    var lastPageUrl = sessionStorage.getItem("lastCollectionPage11");
+    if (lastPageUrl) {
+        $(".load-more-btn").attr("href", lastPageUrl);
+    }
+});
+</script>
+
+
+
+
+
+
+<!-- <script>
+$(document).on("click", ".load-more-btn", function (e) {
+    e.preventDefault();
+    var $btn = $(this);
+    var nextPageUrl = $btn.attr("href");
+    if (!nextPageUrl || $btn.hasClass("disabled")) return;
+    console.log("Next Page URL: " + nextPageUrl);
+    $btn.text("Loading...").prop("disabled", true);
+    $.get(nextPageUrl, function (data) {
+        var newProducts = $(data).find(".product-list .product-block"); 
+        $(".product-list").append(newProducts);
+        var nextPageLink = $(data).find(".load-more-btn").attr("href");
+        if (nextPageLink) {
+            $btn.text("Load More").prop("disabled", false).attr("href", nextPageLink);
+        } else {
+            $btn.text("No More Products").addClass("disabled").attr("href", "#").css("pointer-events", "none");
+        }
+    });
+});
+</script> -->
+<!-- <script>
+  $(document).on("click", ".load-more-btn", function(e) {
+    e.preventDefault();
+    if ($(this).is('a') && $(this).attr('href')) {
+        var pageUrl = $(this).attr("href");
+        sessionStorage.setItem("lastCollectionPage11", pageUrl);  
+        console.log("Saved URL: " + pageUrl);
+        $.get(pageUrl, function(data) {
+            var newProducts = $(data).find(".load-more-btn");
+            $(".load-more-btn").append(newProducts);
+        });
+    }
+});
+</script> -->
+
+<script>  
+// Checkbox checked when page loads
+$('#Filter-filter.v.availability-1').prop('checked', true);
+
+window.onload = function(){
+  document.getElementById('Filter-filter.v.availability-1').click();
+}  
+</script>
+
+
+ <!-- <script> 
+  // this is pagination sessiostorage js
+ $(document).on("click", ".pagination .page a", function(e) {
+     e.preventDefault(); 
+    var pageUrl = $(this).attr("href");
+     sessionStorage.setItem("lastCollectionPage11", pageUrl);
+   console.log("save urvfl: " + pageUrl);
+     $.get(pageUrl, function(data) {
+         var newPagination = $(data).find(".pagination").html(); 
+        $(".pagination").html(newPagination);
+    });
+ }); 
+  </script> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!----start pagination code---------->
+<script>
+$(document).on("click", ".pagination .page a", function(e) {
+    e.preventDefault();
+    var pageUrl = $(this).attr("href");
+   // var pageNumber = $(this).text();
+    var pageNumber = $(this).text().trim();
+    console.log("Page URLj: " + pageUrl);
+    console.log("Page Numberj: " + pageNumber);
+
+
+      
+
+        // Construct the new canonical URL
+        var collectionHandle = "{{ request.path | split: '/' | last }}";
+        var cleanUrl = "https://" + "{{ request.host }}" + "/collections/" + collectionHandle + "?page=" + pageNumber;
+
+        // Update the canonical link tag dynamically
+        $("link[rel='canonical']").attr("href", cleanUrl);
+
+        console.log("Page URL: " + cleanUrl);
+        console.log("Page Number: " + pageNumber);
+
+   
+
+
+
+
+
+  
+
+  
+    if (pageNumber > 1) {
+        var metaTag = $('<meta>', {
+            name: 'robots',
+            content: 'noindex, follow'
+        });
+        // Check if the meta tag already exists, if not, append it to the head
+       // if ($('meta[name="robots"]').length === 0) {
+           $('meta[name="theme-color"]').after(metaTag);
+       // }
+    }
+});
+</script>
+{% if collection %}
+<script>
+$(document).ready(function() {
+    if (window.location.search.indexOf('page=') !== -1) {
+        window.location.href = window.location.pathname;
+    }
+});
+</script>
+{% endif %}

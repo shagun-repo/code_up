@@ -1,0 +1,37 @@
+<div class="collection container">
+  <div class="inner">
+    
+    <div class="collection-products-listing moveToRight">
+<!--        		<h3 class="collection__page-title">{{collection.title }}</h3> -->
+            {% if collection.description != blank %}
+              <div class="collection__description rte">
+                {{ collection.description }}
+              </div>
+            {% endif %}
+    	{% include 'sub-collection-show', list_collections_linklist: linklists.all-collections, grid_items_per_row: section.settings.grid_items_per_row, allow_all_collections: true %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Sub Collections list",
+  "settings": [
+    {
+      "type": "range",
+      "id": "grid_items_per_row",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "label": "Collections per row",
+      "default": 2
+    },
+	{
+          "type": "text",
+          "id": "sub-title",
+          "label": "Sub title",
+          "default": "Browse Instruments By Category"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,81 @@
+<div id="{{section.id}}" class="shopify-section">
+<div class="custom-desktop-slideshow">
+  
+  <div class="owl-carousel2 owl">
+{% for block in section.blocks %}
+    <a href ="{{block.settings.btn-link}}"><img src="{{block.settings.desk_slider | img_url:''}}"></a>
+{%endfor%}
+  </div>
+  </div>
+</div>
+
+
+
+<script>
+  $(document).ready(function() {
+$('.owl-carousel2 ').owlCarousel({
+    loop:true,
+    
+    nav:true,
+	
+    responsive:{
+        0:{
+            items:1
+        },
+        600:{
+            items:1
+        },
+        1000:{
+            items:1
+        }
+    }
+})
+  });
+</script>
+
+
+{% schema %}
+  {
+    "name": "slider-desktop",
+     "class" : "custom-desk-slider custom-slider",
+    "settings": [
+],
+
+"blocks": [
+{
+"type": "slider-section",
+"name": "Slider",
+"settings": [
+{
+"id": "desk_slider",
+"type": "image_picker",
+"label": "Slider"
+},
+{
+"type" : "url",
+"id"   :  "btn-link",
+"label" :  "Button Link"
+}
+
+]
+}
+],
+
+
+"presets": [
+      {
+        "category": "Home Page",
+        "name": "Desktop Slider"
+        
+        
+      }
+    ]
+
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

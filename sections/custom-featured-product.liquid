@@ -1,0 +1,61 @@
+{%- assign product = all_products[section.settings.featured_product] -%}
+<div class="page-width">
+  <h1>{{section.settings.title}}</h1>
+  <h2>{{product.title}}</h2>
+  <div class="product-image">
+    <img src="{{ product.featured_image | product_img_url: 'large' }}" alt="{{ product.title | escape }}">
+  </div>
+  <div class="custom-price"> 
+    <h4> {{product.price | money}} </h4>
+    From {{ product.price_min | money }} to {{ product.price_max | money }}
+  </div>
+
+  <div class="custom-des">
+    {{product.description}}
+  </div>
+
+   <form class="product-form" action="/cart/add" data-productid="{{ product.id }}" data-productid="{{product.id}}"  method="post"> 
+  <input type="hidden" name="id" data-productid="{{ product.id }}" data-productid="{{product.id}}" class="product-select" value="{{ product.variants[0].id }}" data-variant-title="{{ product.variants[0].title }}" />
+  <input type="submit" value="Add To Cart" class="btn btn btn-default" /> 
+</form>
+
+  
+  
+</div>
+
+{% schema %}
+  {
+    "name": "Section name",
+    "settings": [
+{
+"type" : "text",
+"id"   :  "title",
+"label": "Title"
+
+},
+{
+"type" : "product",
+"id"   : "featured_product",
+"label": "Product"
+}
+
+],
+"presets": [
+      {
+        "category": "custom product",
+        "name": "Product"
+        
+        
+      }
+    ]
+
+
+
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

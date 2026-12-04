@@ -1,0 +1,116 @@
+<?php /** Template Name: Home **/ ?>
+<?php get_header(); 
+   global $post;
+   $postID = $post->ID;
+   
+   ?>
+<div class="main-section">
+   
+   <!-- banner section start in wp  -->
+   <div class="main-banner-section">
+      <div class="banner-img">
+         <?php echo the_post_thumbnail('large'); ?>
+      </div>
+      <div class="banner-content">
+         <div class="container">
+            <p><?php the_content(); ?>  </p>
+         </div>
+      </div>
+   </div>
+   <!-- end banner section in wp  -->
+
+   <!-- post section start in wp  -->
+   <div class="assistant_main_cls">
+      <div class="container">
+         <?php 
+            $args = array(
+            'post_type'=> 'post',
+            'orderby'    => 'ID',
+            'post_status' => 'publish',
+            'order'    => 'DESC',
+             'posts_per_page' => 9// this will retrive all the post that is published 
+            );
+            $result = new WP_Query( $args );
+            if ( $result-> have_posts() ) : ?>
+         <?php while ( $result->have_posts() ) : $result->the_post(); ?>
+         <div class="loop_cls_img">
+            <div class="img_thubnail">
+               <?php  the_post_thumbnail(); ?>
+            </div>
+            <a href="<?php echo get_permalink(); ?>"><?php the_title(); ?> </a>
+            <div class="entrys-content"> <?php the_content(); ?> </div>
+         </div>
+         <?php endwhile; ?>
+         <?php endif; wp_reset_postdata(); ?>
+         <?php the_field('post-view-all-btn', $postID); ?>
+      </div>
+   </div>
+   <!-- post section end in wp -->
+
+   <!-- title get in wp acf -->
+   <div class="third-section_cls">
+      <div class="container">
+         <?php the_field('third-section', $postID); ?>
+      </div>
+   </div>
+
+   <!--team section start in wp  -->
+   <div class="main_how_to_work">
+      <div class="the_virtualtech_team_members_heading">
+         <div class="container">
+            <?php the_field('the_virtualtech_team_members_heading', $postID); ?>
+         </div>
+      </div>
+      <?php
+         $counter=1;
+         if( have_rows('team_section_home') ):
+          while( have_rows('team_section_home') ) : the_row();
+             $team_title = get_sub_field('team_title');
+             $team_subtitle = get_sub_field('team_subtitle');
+             $team_image_section = get_sub_field('team_image_section');
+           ?>
+            <div class="main_section_team">
+               <div class="container">
+                  <div class="right_cls_section">
+                     <img alt="df" src="<?php echo $team_image_section ; ?>">
+                  </div>
+                  <div class="left_side_section_cls">
+                     <span><?php echo $team_title; ?></span>
+                     <?php echo $team_subtitle ; ?>
+                  </div>
+               </div>
+            </div>
+      <?php  $counter ++;  endwhile; else :  endif; ?> 
+   </div>
+   <!-- team section start in wp -->
+
+   <!-- attractive section start in wp -->
+   <div class="attractive_section main_cls">
+      <div class="attractive_section_heading">
+         <div class="container">
+            <?php the_field('attractive_section_heading', $postID); ?>
+         </div>
+      </div>
+      <?php 
+         $counters=1;
+         if( have_rows('attractive_section') ):
+         while( have_rows('attractive_section') ) : the_row();
+            $attractive_title = get_sub_field('attractive_title');
+            $attractive_sub_title = get_sub_field('attractive_sub_title');
+            $attractive_image = get_sub_field('attractive_image');
+          ?>
+            <div class="inner_attractive_section">
+               <div class="container">
+                  <span class="red_cls">
+                     <?php echo $attractive_title;  ?>
+                  </span>
+                  <?php echo $attractive_sub_title;  ?>
+                  <img src="<?php echo $attractive_image;?>">
+               </div>
+            </div>
+            <?php  $counters ++;  endwhile; else :  endif; ?> 
+         </div>
+   <!-- end section team section end in wp -->
+
+</div>
+<?php get_footer(); ?>

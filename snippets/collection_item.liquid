@@ -1,0 +1,28 @@
+{% comment %}
+This snippet is used to display a single collection in the context of list of collections. This is NOT
+used to display products of a collection
+{% endcomment %}
+
+{% if collection.image %}
+
+  {% assign collection_image = collection.image %}
+{% else %}
+  {% assign collection_image = collection.products.first.featured_image %}
+
+{% endif %}
+
+<div class="1/2--handheld 1/{{ grid_items_per_row }}--lap-and-up grid__cell collection_item " {{ block.shopify_attributes }}>
+  <a href="{{ collection_url }}" class="collections__item" style="background: url({{ collection_image | img_url: '1x1', format: 'jpg' }})">
+    {% include 'image-size', sizes: '200,300,400,600,800,900,1000', image: collection_image %}
+    {% assign image_url = collection_image | img_url: 'original' %}
+
+    <div class="aspect-ratio">
+      <img class="collections__image lazyload image--fade-in" data-src="{{ image_url }}" data-sizes="auto" data-widths="[{{ supported_sizes }}]" alt="{{ collection_image.alt | escape }}">
+
+      <noscript>
+        <img class="collections__image" src="{{ collection_image | img_url: 'original' }}" alt="{{ collection_image.alt | escape }}">
+      </noscript>
+    </div>
+    <h3 class="collections__title">{{ collection_title }}</h3>
+  </a>
+</div>

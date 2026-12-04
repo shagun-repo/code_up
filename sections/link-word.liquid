@@ -1,0 +1,279 @@
+javascript:void(0);
+https://www.phpzag.com/simple-code-for-pagination-in-php/
+
+https://www.siteground.com/tutorials/php-mysql/display-table-data/
+
+https://www.11zon.com/zon/php/how-to-edit-data-in-php-using-form.php
+
+<link rel="stylesheet" type="text/css" href="<?php echo get_template_directory_uri(); ?>/assets/css/custom.css">
+
+
+<!---custom post wp--->
+https://www.cloudways.com/blog/how-to-create-custom-post-types-in-wordpress/
+
+<!----Slider plugin--->
+Meta slider
+https://wordpress.org/plugins/ml-slider/
+
+<!*******newsletter---------->
+
+Newsletter
+https://prnt.sc/1569ale
+Newsletter Subscription Form
+
+
+Coming Soon Page, Maintenance Mode & Landing Pages by SeedProd
+https://prnt.sc/138serv
+
+Easy Accordion – Best Accordion FAQ Plugin for WordPress
+https://wordpress.org/plugins/easy-accordion-free/
+
+
+<a href="mailto:EPICIocalSEO@gmail.com"> CONTACT  US TO LEARN MORE</a>
+<a href="http://oprahtoken.io/wp-login.php">Log In </a>
+<a href="#" target="_blank">Lorem Ipsum is simply dummy</a>
+
+https://freecodetools.org/ogp/
+
+
+<meta property="og:title" content="oprahtoken.io">
+		<meta property="og:site_name" content="oprahtoken.io">
+		<meta property="og:url" content="http://oprahtoken.io/">
+		<meta property="og:description" content="">
+		<meta property="og:type" content="article">
+		<meta property="og:image" content="http://oprahtoken.io/wp-content/uploads/2021/06/logo-token.jpg">
+
+
+
+// teliphone link ///
+<p><a href="tel:+1 801-674-6229">+1 801-674-6229 </a> <span> (Michael Morgan)</span> /<a href="tel:+233 203112342"> +233 203112342 </a> <span>(Luckman Yeboah)</span></p>
+
+
+
+
+<!--- repeater get field --->
+       <?php
+
+            if( have_rows('how_it_work') ):
+             while( have_rows('how_it_work') ) : the_row();
+            
+          echo get_sub_field('setp');
+          endwhile;
+            else :
+                
+            endif;
+            
+            ?>
+
+	
+Responsive Menu
+
+
+<!----call css file in wp  ----->
+	wp_register_style("custom-css-call", get_template_directory_uri() . "/assets/css/custom.css");
+	wp_enqueue_style('custom-css-call');
+
+
+
+
+
+
+
+*******Woocomerce Brain*********
+https://www.codegearthemes.com/blogs/woocommerce/woocommerce-how-to-change-add-to-cart-button-text 
+https://storepress.com/change-dropdown-button-label-variation-swatches-woocommerce-variable-product/
+
+Variation Swatches for WooCommerce
+https://wordpress.org/plugins/woo-variation-swatches/
+
+Quantity Plus Minus Button for WooCommerce
+https://wordpress.org/plugins/wc-quantity-plus-minus-button/
+SMNTCS Quantity Increment Buttons for WooCommerce
+
+Tutsplus Display Product Short Descriptions in WooCommerce Archive pages
+https://code.tutsplus.com/tutorials/woocommerce-adding-the-product-short-description-to-archive-pages--cms-25435
+https://www.cloudways.com/blog/woocommerce-product-description/
+
+Post Carousel Slider for Elementor
+Custom Product Tabs for WooCommerce
+
+
+
+
+
+
+<!---Repeter code----->
+<div class="container">
+    <?php
+	  $counter=1;
+      // check if the repeater field has rows of data
+      if( have_rows('rerities_image_section') ):
+ 	   // loop through the rows of data
+        while ( have_rows('rerities_image_section') ) : the_row();?>     
+       	<div class="main_inner_section" id="sectionID-<?php echo $counter; ?>">	
+		<div class="Left-Section">
+		<?php the_sub_field('left_section'); ?>
+		</div> 
+		 <div class="Right-Section">     
+       <?php  the_sub_field('right_section');?>
+	    </div>
+		</div>
+		
+    <?php $counter ++; endwhile;
+    endif;?>
+</div>
+
+
+https://stackoverflow.com/questions/39047664/how-to-display-all-posts-in-wordpress/39050375
+<!----POst get code----->
+   <div class="container">
+         <?php 
+            $args = array(
+            'post_type'=> 'post',
+           'category_name' => 'services',
+            'orderby'    => 'ID',
+            'post_status' => 'publish',
+            'order'    => 'ASC',
+             'posts_per_page' => 9// this will retrive all the post that is published 
+            );
+            $result = new WP_Query( $args );
+            if ( $result-> have_posts() ) : ?>
+         <?php while ( $result->have_posts() ) : $result->the_post(); ?>
+         <div class="loop_cls_img">
+            <div class="img_thubnail">
+               <?php  the_post_thumbnail(); ?>
+            </div>
+            <a href="<?php echo get_permalink(); ?>"><?php the_title(); ?> </a>
+           <!--  <div class="entrys-content"> <?php the_content(); ?> </div> -->
+         </div>
+         <?php endwhile; ?>
+         <?php endif; wp_reset_postdata(); ?>
+         <?php if (get_field('post-view-all-btn', $postID)) {
+            echo $value = get_field( "post-view-all-btn", $postID );
+            }
+            ?>
+      </div>
+
+
+
+
+<!----video code---->
+	<video width="320" height="240" controls>
+  <source src="<?php the_field('helium_video'); ?>" type="video/mp4">
+  <source src="movie.ogg" type="video/ogg">
+  </video> 
+
+
+
+<!----get the category only in wordpress----->
+
+<?php
+$cats = get_categories();
+
+foreach ($cats as $cat) {
+$args = array(
+'post_type' => '',
+'tax_query' => array(
+    array(
+        'taxonomy' => 'category',
+        'field'    => 'term_id',
+        'terms'    => $cat->cat_ID,
+        ),
+    ),
+);
+$query = new WP_Query($args);
+
+if ( $query->have_posts() ): ?>
+    <p><?php echo '<a href="' . get_category_link( $cat->cat_ID ) . '">'.$cat->name.'</a>'; ?></p> 
+
+<?php
+endif; 
+
+// Added this now 
+wp_reset_query() ; 
+} ?>
+
+
+
+
+
+***********WP Increase Upload Filesize | Increase Maximum Execution Time************
+https://wordpress.org/plugins/wp-maximum-upload-file-size/
+https://muffingroup.com/blog/failed-to-open-stream/
+
+
+
+
+
+******Popup plugin wordpress********
+https://wordpress.org/plugins/popups/
+https://www.greengeeks.in/blog/17-wordpress-popup-plugins-for-free/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*******************************Laravel***********************/
+https://www.geeksforgeeks.org/laravel-mysql-database-connection/
+https://laravel.com/docs/5.6
+https://laravel.com/docs/9.x/installation
+
+https://laravel.com/docs/8.x/installation
+https://www.geeksforgeeks.org/laravel-mysql-database-connection/
+
+https://codeanddeploy.com/blog/laravel/laravel-8-authentication-login-and-registration-with-username-or-email
+https://www.itsolutionstuff.com/post/laravel-custom-login-and-registration-exampleexample.html
+https://www.tutsmake.com/laravel-8-crud-example-tutorial/

@@ -1,0 +1,48 @@
+ <div class="pair_save_product">
+  {% if product.metafields.bundle_product.product_id  != blank %}
+      
+            {% for prod in collections.all.products %}
+  {% if prod.object_type == 'product' and prod.type == 'SHOPSTORM_HIDDEN_PRODUCT' %}{% continue %}{% endif %}
+
+            
+            {% if prod.id == product.metafields.bundle_product.product_id %}
+                   
+      <div class="pair_left"> <span>{{section.settings.ptitle}}</span><img src="{{ prod.featured_image | img_url: 'small' }}" alt="{{ prod.title | escape }}">{{prod.title}}</div>
+      <div class="pair_right">
+  <div class="custom-desc">  {{section.settings.html}}</div>
+  <form method="post" action="/cart/add" data-productid="{{ product.id }}">
+  <input type="hidden" name="id" data-productid="{{ product.id }}" value="{{ prod.variants.first.id }}" />
+  <input type="submit" value="Add to cart" class="btn ajax-submit" />
+</form>{%endif%}{%endfor %}
+</div>{%endif%}
+</div>
+
+
+
+ <div class="">
+        {%if product.metafields.global.Dummy_des != blank %}
+        <button class="accordion">Dummy Description</button>
+        <div class="panel">
+          <p>{{ product.metafields.global.Dummy_des }}</p>
+        </div> 
+        {% endif %}
+
+        {% if  product.metafields.global.How_to_work != blank %}
+        <button class="accordion">How to work</button>
+        <div class="panel">
+          <p>{{ product.metafields.global.How_to_work }}</p>
+          {% if product.metafields.global.Ingredient!= blank %}
+          <a href="#ex" class="button" rel="modal:open" style="color:pink; font-size:40px;">see all data</a>
+          <div id="ex" class="modal">
+            {{ product.metafields.global.Ingredient }}           
+          </div>
+          {% endif %} 
+        </div>
+        {%endif %}
+        {% if product.metafields.global.Ingredient != blank %}
+        <button class="accordion">Ingredient</button>
+        <div class="panel">
+          <p> {{ product.metafields.global.Ingredient }}</p>
+        </div>
+        {% endif %}
+      </div> 

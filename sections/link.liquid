@@ -1,0 +1,470 @@
+javascript:void(0);
+https://docs.google.com/spreadsheets/d/1zSJZysAvG2BBD8cals6wHqBpxy9L9fk46ilNxpmjqhA/edit#gid=382898174
+https://app.hubstaff.com/organizations/339330/activities
+
+<!----Related product-->
+https://getshogun.com/learn/how-to-add-related-products-to-your-shopify-product-pages
+<!----Recent viewd Product app--->
+https://apps.shopify.com/recent-viewed-products
+
+<iframe width="1060" height="578" src="https://www.youtube.com/embed/YE7VzlLtp-4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+<!----Sticky header------------>
+https://community.shopify.com/c/Shopify-Design/Sticky-Fixed-Header-and-Navigation-for-Debut-Theme/td-p/518018
+
+
+<!----------menu with linklist type------------->
+https://community.shopify.com/c/Shopify-Design/How-to-use-linklist-in-a-template-file/td-p/391836
+
+
+<!--- Out of stock product hide from collection and search bar-  (Templates(serach.liqiud))---->
+ {% if item.object_type == 'product' and item.available == true %}
+
+{% endif %}
+
+
+
+<!-----For add same Class click on button---> 
+https://api.jquery.com/each/
+
+
+
+<!----Sibling--->
+https://stackoverflow.com/questions/28224753/addclass-on-clicked-li-and-remove-class-from-siblings
+
+https://api.jquery.com/nth-child-selector/
+
+
+<!----Review app stamped--->
+https://help.stamped.io/article/142-main-reviews-widget---installation-setup
+
+<!---Wishlist---> 
+https://apps.shopify.com/wishlist-king/reviews
+
+<!---Lazyload---> 
+https://codepen.io/nadezda-g/pen/MWWMeyr
+https://codepen.io/ericbutler555/pen/QbvxXP
+
+
+
+<!---Animated Slide---> 
+https://community.shopify.com/c/Shopify-Design/Slide-in-as-you-scroll-down-Debut-theme/td-p/431360
+
+
+<!---doc schema settings---> 
+https://shopify.dev/docs/themes/sections
+
+
+<!---Currency convert app---> 
+https://apps.shopify.com/multi-currency/reviews
+ 
+<!--------------creating-a-popup-with-a-contact-form --------------->
+https://community.shopify.com/c/shopify-discussions/creating-a-popup-with-a-contact-form/td-p/1021470
+
+<!---*Comapre price---> 
+https://community.shopify.com/c/Shopify-Design/Add-Compare-Price-on-collection/td-p/617465
+
+<!---Responsive slider---> 
+https://codepen.io/wiiiiilllllll/pen/thIpA
+
+https://github.com/carolineschnapp/recently-viewed
+
+
+https://stackoverflow.com/questions/20643484/add-to-cart-using-ajax-in-shopify
+<form method="post" action="/cart/add">
+<input name="id" value="{{ product.variants.first.id }}" type="hidden" />
+<input name="add" value="Add to cart" type="submit" />
+</form>
+
+<form class="product-form" action="/cart/add" data-productid="{{product.id}}"  method="post"> 
+<input type="hidden" name="id" data-productid="{{product.id}}" class="product-select" value="{{ product.variants[0].id }}" data-variant-title="{{ product.variants[0].title }}" />
+<input type="submit" value="Add To Cart" class="btn btn btn-default" /> 
+</form>
+
+
+<form action="/cart/add" data-productid="{{product.id}}" method="post" class="product-form" id="AddToCartForm">
+<input type="hidden" name="id" value="{{ product.variants.first.id }}">
+<input type="submit" name="add" value="Add To Cart" class="btn btn btn-default add-to-cart" />
+</form>
+
+<!-- {%assign custom_attributes = product.metafields.product_features %}
+{%if custom_attributes.size > 0 %}
+<div class="custom-attributes-wrapper custome-product-features features-sec-{{product.vendor | downcase| replace: ' ', '_' | replace: '’', '_'}}" style="background-image: url({{ image_name | file_img_url:'master'}})">
+<div class="featuresContainter alignLeftHalf">
+<h3>Features</h3>
+<ul>
+{% for field in custom_attributes %}
+{% assign attribute_code = field | first %}
+{% assign attribute_value = field | last %}
+<li class="custom-attribute-item">
+{% if attribute_code != 'no-label' and attribute_code != 'Z-make' and attribute_code != 'z-make' %}
+<span class="custom-attribute-name">{{ attribute_code }}:</span>
+{% endif %}
+<span class="custom-attribute-value">{{attribute_value}}</span>
+</li>
+{% endfor %}
+</ul>
+</div>
+<div class="featuresContainter alignRightHalf {{product.vendor | downcase| replace: ' ', '_' | replace: '’', '_'}}">
+<div class="flex-image">
+
+</div>
+</div>
+
+</div>
+{%endif%} -->
+
+*****For compare price************
+**product.compare_at_price  ****
+
+{% if available %}
+{% if product.price_varies and template == 'collection' %}
+From {{ product.price_min | money }} to {{ product.price_max | money }}
+{% else %}
+{{ money_price }}
+{% endif %}
+{% else %}
+{{ 'products.product.sold_out' | t }}
+{% endif %}
+ 
+
+ <a href="#looxReviews">
+	<div class="loox-rating looxleft" data-id="{{ product.id }}" data-rating="{{ product.metafields.loox.avg_rating }}" data-raters="{{ product.metafields.loox.num_reviews }}">
+	</div>
+</a>
+
+<script> 
+    $(document).ready(function() {
+$('.custom-cart').click(function() {
+    window.location.href = '/cart';})
+    });</script>
+
+
+<!----kirstie trust icon--->
+https://png.pngtree.com/png-vector/20191030/ourmid/pngtree-business-project-protection-trusted-icon-design-for-web-png-image_1927655.jpg
+
+<div class="collection-hero__image" style="background-image: url({{ collection.image | img_url: '2048x600', crop: 'top' }});"></div>
+
+<div class="bedroom-price"> {{ forloop.index }} bedroom | {{product.price | money}} <span>per year </span> </div>
+
+***Tabs ke liye code*** => 
+https://jqueryui.com/tabs/
+
+
+***Variant Custom Product Options***
+https://apps.shopify.com/best-custom-product-options
+https://help.productcustomizer.com/article/116-basic-plan-generic-theme-installation
+
+
+https://apps.shopify.com/product-personalizer---- Kristie
+
+
+
+*****Shipping price*****
+https://learnwoo.com/configure-shopify-flat-rate-shipping/
+
+*********Condition*******
+https://shopify.github.io/liquid/tags/control-flow/
+
+
+****Bundle Product App Shopify with quantity*****
+https://apps.shopify.com/bundle-products-by-thimatic
+https://apps.shopify.com/bundle-app-4
+https://apps.shopify.com/bundles-bear
+
+
+*************************Codeigniter******************************
+https://www.studentstutorial.com/codeigniter/insert-data-codeIgniter
+https://codeigniter.com/userguide3/database/query_builder.html#inserting-data
+https://www.tutorialspoint.com/codeigniter/codeigniter_form_validation.htm
+https://mfikri.com/en/blog/crud-codeigniter-ajax
+https://webdamn.com/crud-operation-in-codeigniter/
+https://codeigniter.com/userguide3/database/query_builder.html
+https://www.guptatreepoint.com/ajax-crud-codeigniter/
+https://github.com/guptatreepoint/ajax/blob/master/application/views/index.php
+https://www.guptatreepoint.com/fetch-data-from-database-using-ajax-codeigniter/
+<!----image upload ci-->
+https://codeigniter.com/userguide3/libraries/file_uploading.html#
+https://codeigniter.com/userguide3/database/query_builder.html
+https://www.guptatreepoint.com/delete-data-from-database-in-codeigniter-using-ajax/
+
+
+
+
+
+
+
+
+            {% if  product.type contains "styledpant" %}
+                  <h2 class="style-with-cls">STYLED WITH</h2>
+                      <div class="grid__item custom-below-jacket-section">                       
+                         {% for product in collections.all.products %}   
+                            {% for tag in product.tags %} 
+                                {% if tag contains 'belowjacket' %} 
+                                    <div class="card-cls">
+                                      {% render 'card-product',
+                                      card_product: product,
+                                      media_aspect_ratio: section.settings.image_ratio
+                                      %}   
+                                    </div>                                
+                                {% endif %} 
+                            {% endfor %}                        
+                        {% endfor %}                        
+                      </div>
+            {% endif %}
+
+
+
+
+
+.elementor-posts .elementor-post__card .elementor-post__thumbnail__link {
+	order: 0;
+}
+.elementor-posts .elementor-post__card .elementor-post__text {
+	order: 2;
+	padding-top: 0 !important;
+}
+.elementor-posts .elementor-post__card .elementor-post__meta-data {
+	order: 1;
+	padding-bottom: 0 !important;
+	margin-top: 20px !important;
+}
+
+
+
+      ___                       ___           ___           ___
+     /  /\                     /__/\         /  /\         /  /\
+    /  /:/_                    \  \:\       /  /:/        /  /::\
+   /  /:/ /\  ___     ___       \  \:\     /  /:/        /  /:/\:\
+  /  /:/ /:/ /__/\   /  /\  ___  \  \:\   /  /:/  ___   /  /:/  \:\
+ /__/:/ /:/  \  \:\ /  /:/ /__/\  \__\:\ /__/:/  /  /\ /__/:/ \__\:\
+ \  \:\/:/    \  \:\  /:/  \  \:\ /  /:/ \  \:\ /  /:/ \  \:\ /  /:/
+  \  \::/      \  \:\/:/    \  \:\  /:/   \  \:\  /:/   \  \:\  /:/
+   \  \:\       \  \::/      \  \:\/:/     \  \:\/:/     \  \:\/:/
+    \  \:\       \__\/        \  \::/       \  \::/       \  \::/
+     \__\/                     \__\/         \__\/         \__\/
+
+
+
+
+
+*************Sever cpanel************
+https://www.hostgator.com/help/article/how-do-i-create-a-mysql-database-a-user-and-then-delete-if-needed
+https://www.namecheap.com/support/knowledgebase/article.aspx/9363/2180/how-to-create-and-maintain-mysql-databases-in-cpanel/
+
+
+****Back in stock******
+https://apps.shopify.com/back-in-stock
+https://help.backinstock.org/article/2303-javascript-api
+https://help.backinstock.org/article/2325-mailchimp-email-marketing-integration
+https://help.backinstock.org/article/2331-add-a-back-in-stock-button-to-the-collection-page
+
+
+
+
+https://support.rechargepayments.com/hc/en-us/articles/360008683774-Adding-an-item-to-the-cart-with-AJAX
+
+
+
+
+
+
+
+<!---Add class in ul li ---->
+https://stackoverflow.com/questions/9688778/jquery-add-class-to-current-li-and-remove-prev-li-when-click-inside-li-a
+
+https://www.alphacodingskills.com/php/pages/php-program-calculate-sum-of-natural-numbers.php
+
+
+<!---varaint change price updated --->
+https://community.shopify.com/c/shopify-design/how-to-change-price-when-user-selects-a-variant-using-radio/td-p/22923
+
+
+<!----tinde---menu---->
+https://spur-i-t.com/blog/how-to-add-shopify-sub-collections/
+https://bsscommerce.com/shopify/how-to-add-sub-collections-in-shopify/
+
+<!----Slider popup image-->
+https://www.w3schools.com/howto/tryit.asp?filename=tryhow_css_js_lightbox
+
+
+
+SEarch------>
+https://gist.github.com/atikju/0c0f3c52174f6e75809d6a86490a7da1
+
+https://community.shopify.com/c/shopify-design/get-current-url-in-liquid-file/td-p/416405
+https://stackoverflow.com/questions/65970597/shopify-liquid-find-full-url-using-only-liquid-not-javascript
+
+
+
+
+***********************Header Scroll Add class and remove *********************
+https://gist.github.com/GregKochnev/2f56db8f717000323696
+
+
+
+
+**************Recommendations Product*************
+https://help.shopify.com/en/manual/online-store/themes/themes-by-shopify/vintage-themes/customizing-vintage-themes/show-recommendations
+
+*********INsagram Feed*********
+https://www.jquerypost.com/demo/add-instagram-photos-in-website-without-api-jquery-instagramfeed-917/
+
+
+
+
+
+****Php oops link***************
+https://www.w3programmers.com/crud-with-php-oop-and-mvc-design-pattern/
+
+
+
+
+///////////////////////////////////Tom biglow filter ///////////////////////
+          <ul>
+
+<!-- <ul>
+{% for link in linklists.rib.links %}
+  <li><a href= "{{ link.url }}">{{ link.title }}</a></li>
+{% endfor %}
+</ul> -->
+
+    
+{% assign selectedmenus = "rib,clothing-rtw,shoes,bags,casa,shop-all" | split: ',' %}
+
+{% for selectedmenu in selectedmenus %}
+
+{%- assign subs = linklists[selectedmenu].links -%}
+   
+    
+{% for link in subs %}
+
+{% if link.url ==  collection.url %} 
+    {% for link in subs %}
+
+<li><a href= "{{ link.url }}">{{ link.title }}</a></li>
+ {% endfor %}
+    {% endif %} 
+             
+{% endfor %}
+    
+    
+        {% endfor %} 
+</ul>
+
+
+
+
+**************Mary Cloud Chips******************
+{{ forloop.index }} {% if counter == 2 %}m-half{% endif %}
+
+
+
+
+
+************get the query string*****
+https://www.slicedbread.agency/blogs/shopify/parsing-query-string-parameters-in-shopify
+
+*Zenithmusic*
+
+<script>
+function getQueryStringParameters() {
+    //var url=window.location.href;
+    var url = "https://zenithmusic.com.au/collections/vendors?q=Beaumont";
+    var arr = url.split('/vendors')[1];
+    //console.log(arr);
+    var parameters = {},
+        hash;
+    var q = document.URL.split('?')[1];
+    q = q.split('&');
+    for (var i = 0; i < q.length; i++) {
+        hash = q[i].split('=');
+        parameters[hash[0]] = hash[1];
+    }
+    return parameters;
+}
+
+function isEmpty(obj) {
+    for (var key in obj) {
+        if (obj.hasOwnProperty(key))
+            return false;
+    }
+    return true;
+}
+$(document).ready(function() {
+    var urlll = "https://zenithmusic.com.au/collections/vendors?q=Beaumont";
+    var parameters = getQueryStringParameters();
+    var urlt = urlll.split('/vendors')[0];
+    if (isEmpty(parameters) == false) {
+        $.each(parameters, function(key, value) {
+          
+          var newUrl = urlt + '/' + value;
+            console.log(newUrl);
+
+        });
+    }
+  
+});  
+</script>
+
+<!------redirection code--------->
+https://stackoverflow.com/questions/17528707/else-if-url-redirection
+
+<!-----metafield with each variant different description--->
+https://www.identixweb.com/shopify-variant-metafields/
+
+
+
+
+****************Git Video codewithharry***************
+https://youtu.be/gwWKnnCMQ5c
+
+/****PHP codewithharry********
+https://www.youtube.com/watch?v=1SnPKhCdlsU&t=1717s
+
+***********Email with localhost**********
+https://www.codingnepalweb.com/configure-xampp-to-send-mail-from-localhost/
+
+*********PHP MAILER***********
+https://www.codexworld.com/how-to-send-email-from-localhost-in-php/
+https://www.cloudways.com/blog/send-emails-in-php-using-phpmailer/
+
+
+
+
+
+
+
+
+
+
+
+
+
+***********Ajax************
+https://hindialerts.com/simple-php-crud-operations-without-page-refresh-jquery-ajax-mysql/
+https://makitweb.com/demos/datatables-ajax-pagination-with-search-and-sort-php#google_vignette
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+******************Apps************************
+1.    https://apps.shopify.com/upsellpluscheckout 
+2.    https://apps.shopify.com/aftersell?surface_detail=upsellpluscheckout&surface_inter_position=1 
+3.    https://apps.shopify.com/reconvert-upsell-cross-sell

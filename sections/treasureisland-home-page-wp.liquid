@@ -1,0 +1,117 @@
+<?php /* Template Name: home-page */ ?>
+<?php get_header(); ?>
+
+<div class="main-section">
+
+<div class="Islandtatto-first-section">
+<div class= "container">
+<?php the_field('treasure-first'); ?>
+</div>
+</div>
+
+<div class="Islandtatto-second-section">
+<div class="container">
+<div class="Islandtatto-left-image">
+<img src="<?php the_field('second-left-image'); ?>" alt="" />
+</div>
+<div class="Islandtatto-right-content">
+<?php the_field('second-tattoos-right'); ?>
+</div>
+</div>
+</div>
+
+<div class="Islandtatto-third-section">
+<div class="container">
+<div class="Islandtatto-title">
+<?php the_field('third-section'); ?>
+</div>
+
+
+
+<?php 
+$loop = new WP_Query( array( 'post_type' => 'post', 'posts_per_page' => 12 ) ); 
+while ( $loop->have_posts() ) : $loop->the_post(); ?>
+
+<div class="main-team-section">
+<?php the_post_thumbnail( 'medium' ); ?>
+<div class="main-team-content">
+<?php the_title( '<h2 class="entry-title"><a href="' . get_permalink() . '" title="' . the_title_attribute( 'echo=0' ) . '" rel="bookmark">', '</a></h2>' ); 
+?>
+<!--<div class="entry-content"><p><?php the_content(); ?> </p></div>-->
+</div>
+</div>
+<?php endwhile; ?>
+<div class="custom-view-button">
+<?php the_field('button', 10); ?>
+</div>
+
+</div>
+</div>
+
+<div class="Islandtattoo-slider--fourth-section">
+<div class="container">
+<div class ="Islandtatto-slider-title">
+<?php the_field('slider-title', 10); ?>
+</div>
+<?php echo do_shortcode('[logo-slider]'); ?>
+
+<div class="custom-slider-button">
+<?php the_field('slider-button', 10); ?>
+</div>
+
+
+</div>
+</div>
+
+<div class="Islandtattoo-fifth-section">
+<div class="container">
+<div class="Islandtattoo-fifth-section-inner">
+<div class="Islandtattoo-image-right">
+<img src="<?php the_field('fourth-image-right' , 10); ?>" alt="" />
+</div>
+<div class="Islandtattoo-about-left">
+<div class="Islandtattoo-about-left-inner">
+<?php the_field('fourth-section-text', 10); ?>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="Islandtatto-fifth-section-suntans">
+<div class="container">
+<div class="Islandtatto-fifth-section-suntans-inner">
+<div class="suntans-left-image">
+<img src="<?php the_field('fifth-section' , 10); ?>" alt="" />
+</div>
+<div class="Islandtatto-contact-form-right">
+<?php echo do_shortcode("[contact-form-7 id='135' title='Contact form 1']"); ?>
+</div>
+</div>
+</div>
+</div>
+
+
+<div class="Islandtatto-walk-in-section">
+<div class="container">
+<div class="walk-in-title">
+<h3><?php the_field('walk-ins-title', 10); ?> </h3>
+</div>
+
+<div class="Islandtatto-walk-in-section-content">
+<div class="walk-in-image-right">
+<img src="<?php the_field('walk-ins-image'); ?>" alt="" />
+</div>
+<div class="walk-in-left-section">
+<?php the_field('walk-ins-section', 10); ?>
+</div>
+
+</div>
+
+
+</div>
+</div>
+
+
+</div>
+<?php get_footer(); ?>
